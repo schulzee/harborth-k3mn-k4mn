@@ -1,0 +1,1083 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[
+  hidelinks,
+  pdftitle={Harborth's Conjecture for K(3,m,n), K(4,m,n), All-Odd K(5,2a+1,2b+1), and Five-Row Infinite Families},
+  pdfauthor={Thomas Schulze},
+  pdfcreator={LaTeX}
+]{hyperref}
+
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{conddef}{Definition (Condition~I)}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\crnum}{cr}
+\DeclareMathOperator{\rcrnum}{\overline{cr}}
+\DeclareMathOperator{\iocr}{iocr}
+\DeclareMathOperator{\ev}{ev}
+\DeclareMathOperator{\rankop}{rank}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\val}{val}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\K}{\mathbb{K}}
+\newcommand{\Pbox}{\mathcal{P}}
+\newcommand{\Bform}{\mathcal{B}}
+\newcommand{\Aform}{\mathcal{A}}
+\newcommand{\Cyc}{\mathcal{Z}_1}
+
+\title{Harborth's Conjecture for $K_{3,m,n}$, $K_{4,m,n}$, All-Odd $K_{5,2a+1,2b+1}$,\\ and Five-Row Infinite Families via Characteristic-$2$ Exterior Squares}
+\author{Thomas Schulze\thanks{AI-assisted mathematical preprint; not yet refereed by a human mathematician; see Section~\ref{sec:provenance}.}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish Harborth's crossing-number conjecture for the complete tripartite families $K_{3,m,n}$ and $K_{4,m,n}$ for all positive integers $m, n \ge 1$, for the all-odd family $K_{5,2a+1,2b+1}$ for all $a, b \ge 0$, and for several infinite five-row families $K_{5,2d,2h+1}$, by a self-contained, computer-free algebraic proof in characteristic~$2$.
+More precisely, letting $z(k) := \lfloor k/2 \rfloor \lfloor (k-1)/2 \rfloor$ and $H(l,m,n)$ denote Harborth's six-term conjectured crossing number, we prove:
+\begin{enumerate}
+  \item[\textup{(1)}] \emph{Condition~I reduction for all $K_{l,m,n}$:} using complementary exterior squares on a three-pencil projective model in characteristic~$2$ together with a face-operator spectral bound (eliminating any circuit-count hypothesis for all-odd graphs), Harborth's lower bound $\crnum(D) \ge H(l,m,n)$ for every good drawing $D$ reduces across all parity classes to a single injectivity statement (Condition~I) on $K_{2a+1,2b+1,2c}$.
+  \item[\textup{(2)}] \emph{All $K_{1,m,n}$ and $K_{3,m,n}$:} $\crnum(K_{3,m,n}) = \rcrnum(K_{3,m,n}) = H(3,m,n)$ for all $m, n \ge 1$ (and symmetrically $\crnum(K_{1,m,n}) = \rcrnum(K_{1,m,n}) = H(1,m,n)$), via a first-order radial spoke expansion that succeeds even on drawings with zero mixed crossings.
+  \item[\textup{(3)}] \emph{All $K_{4,m,n}$ and all-odd $K_{5,2a+1,2b+1}$:} $\crnum(K_{4,m,n}) = \rcrnum(K_{4,m,n}) = H(4,m,n)$ for all $m, n \ge 1$, and $\crnum(K_{5,2a+1,2b+1}) = \rcrnum(K_{5,2a+1,2b+1}) = H(5,2a+1,2b+1)$ for all $a, b \ge 0$, via a strict spoke-vs.-grid order inequality, exclusion of the pole-free leading grid case, and a uniform four-column inversion.
+  \item[\textup{(4)}] \emph{Five-row infinite families:} $\crnum(K_{5,2d,2h+1}) = \rcrnum(K_{5,2d,2h+1}) = H(5,2d,2h+1)$ for every $d \in \{1,2,3,4,5\}$ and every $h \ge 1$, and $\crnum(D) \ge H(5,2d,2h+1)$ for every $d, h \ge 1$ and every good drawing $D$ whose induced $K_{5,2d}$ subdrawing is convex, via variable-coefficient characteristic-$2$ symmetric even-tournament detectors and zero-basis-change five-row inversion.
+\end{enumerate}
+Every lower bound in this paper is proved directly from scratch inside Sections~\ref{sec:foundations}--\ref{sec:k5-families} and Appendix~\ref{app:k2mn} with no computer certificates and no unrefereed external dependencies (combined with the published straight-line upper bound of Harborth~\cite{Har71} and Gethner et al.~\cite{GHLPRY17}).
+General $K_{5,2d,2h+1}$ for $d \ge 6$, general even--even $K_{5,2b,2c}$, and Harborth's conjecture for $l \ge 5$ remain open.
+All arguments here assume good drawings and therefore address the ordinary and rectilinear crossing numbers $\crnum$ and $\rcrnum$, not the independent odd crossing number $\iocr$.
+\end{abstract}
+
+%=============================================================================
+\section{Introduction, Main Results, and Scope}
+\label{sec:intro}
+%=============================================================================
+
+For a finite simple graph $G$, let $\crnum(G)$ denote its ordinary topological crossing number in the plane and $\rcrnum(G)$ its rectilinear (straight-line) crossing number, so $\crnum(G) \le \rcrnum(G)$. Define $z(k) := \lfloor k/2 \rfloor \lfloor (k-1)/2 \rfloor$, $Z(a,b) := z(a)\,z(b)$, and Harborth's six-term conjectured crossing number~\cite{Har71,GHLPRY17} for the complete tripartite graph $K_{l,m,n}$:
+\begin{equation}\label{eq:harborth}
+  H(l,m,n) := z(l)z(m) + z(m)z(n) + z(n)z(l)
+              + z(l)\left\lfloor \frac{mn}{2} \right\rfloor
+              + z(m)\left\lfloor \frac{nl}{2} \right\rfloor
+              + z(n)\left\lfloor \frac{lm}{2} \right\rfloor.
+\end{equation}
+Harborth~\cite{Har71} constructed straight-line drawings showing $\crnum(K_{l,m,n}) \le H(l,m,n)$, and Gethner, Hogben, Lidick\'{y}, Pfender, Ruiz, and Young~\cite[Theorem~1.1]{GHLPRY17} proved explicitly that $\rcrnum(K_{l,m,n}) \le H(l,m,n)$ for all positive integers $l, m, n \ge 1$.
+In the classical literature, exact crossing numbers for complete tripartite graphs with two fixed parts were established for $K_{1,3,n}$ and $K_{2,3,n}$ by Asano~\cite{Asa86}, for $K_{1,4,n}$ by Huang and Zhao~\cite{HZ08}, for $K_{1,5,n}$, $K_{2,4,n}$, and $K_{3,3,n}$ by Ho~\cite{Ho04,Ho13} and Ouyang~\cite{Ouy25}, and in our companion preprint~\cite{Sch26k2mn} for the entire two-parameter family $K_{2,m,n}$ (and $K_{1,m,n}$).
+However, single-grid characteristic-$2$ polynomial isotropy~\cite{Sch26k2mn} hits an exact sharpness barrier at $l = 3$, falling short of $H(l,m,n)$ by $z(l)\lfloor mn/2 \rfloor + O(l^3(m+n) + l^4)$.
+
+To pass beyond $l = 2$, we move to a symmetric three-pencil projective model in characteristic~$2$ and work with exterior squares of truncated polynomial spaces, pairing adjacent and crossing edge evaluations using only one coordinate per unordered crossing.
+Every $\crnum$-minimal drawing of a simple graph is a \emph{good drawing} (also called a \emph{simple drawing}): edges are simple Jordan arcs passing through no non-incident vertices, adjacent edges never cross, any two vertex-disjoint edges cross transversely at most once, and no three edges meet at a common interior point.
+
+\begin{conddef}
+Let $a, b \ge 0$ and $c \ge 1$ be integers, and set $d := a + b + c$. Over the rational function field $\K := \F_2(s_1, \dots, s_{2a+1}, t_1, \dots, t_{2b+1}, w_1, \dots, w_{2c})$ in $2a + 2b + 2c + 2$ algebraically independent indeterminates, assign lines $Y = s_i$ to the $2a+1$ vertices of part $A$, $X = t_j$ to the $2b+1$ vertices of part $B$, and $Y = w_k X$ to the $2c$ vertices of part $C$, and represent each edge $e$ of $K_{2a+1,2b+1,2c}$ by the intersection point $P_e \in \K^2$ of its two incident lines. Let
+\[
+  P_{a,b,c} := \operatorname{span}_{\K}\bigl\{\, X^r Y^s : 0 \le r \le b + c,\; 0 \le s \le a + c,\; c \le r + s \le a + b + c \,\bigr\}.
+\]
+We say that \emph{Condition~I holds for $K_{2a+1,2b+1,2c}$} if for every good drawing $D$ of $K_{2a+1,2b+1,2c}$, the only alternating tensor $F \in \bigwedge^2 P_{a,b,c}$ satisfying $F(P_e, P_f) = 0$ on every adjacent edge pair $(e, f)$ and every crossing edge pair $(e, f)$ of $D$ is $F = 0$.
+\end{conddef}
+
+Our first main theorem reduces Harborth's lower bound for arbitrary $K_{l,m,n}$ across all parity classes to Condition~I alone.
+
+\begin{theorem}[Condition~I reduction for all $K_{l,m,n}$]\label{thm:reduction}
+Let $D$ be a good drawing of $K_{l,m,n}$ ($l, m, n \ge 1$) with $w(D)$ crossings.
+\begin{enumerate}
+  \item[\textup{(a)}] \emph{(Two odd parts)} If $(l, m, n) = (2a+1, 2b+1, 2c)$ ($a, b \ge 0$, $c \ge 1$) and Condition~I holds for $K_{2a+1,2b+1,2c}$, then $w(D) \ge H(2a+1, 2b+1, 2c)$.
+  \item[\textup{(b)}] \emph{(One odd part)} If $(l, m, n) = (2a+1, 2b, 2c)$ ($a \ge 0$, $b, c \ge 1$) and Condition~I holds for both $K_{2a+1,2b-1,2c}$ and $K_{2a+1,2c-1,2b}$, then $w(D) \ge H(2a+1, 2b, 2c)$.
+  \item[\textup{(c)}] \emph{(All odd parts)} If $(l, m, n) = (2a+1, 2b+1, 2c+1)$ ($a, b, c \ge 0$) with $\max(a,b,c) \ge 1$ and Condition~I holds after deleting one vertex from some part of size at least~$3$ (for instance $K_{2a+1,2b+1,2c}$ when $c \ge 1$), then $w(D) \ge H(2a+1, 2b+1, 2c+1)$.
+  \item[\textup{(d)}] \emph{(All even parts)} If $(l, m, n) = (2a, 2b, 2c)$ ($a, b, c \ge 1$) and $\crnum(G') \ge H(G')$ holds for all three one-vertex deletions $K_{2a-1,2b,2c}$, $K_{2a,2b-1,2c}$, and $K_{2a,2b,2c-1}$, then $w(D) \ge H(2a, 2b, 2c)$.
+\end{enumerate}
+In particular, if Condition~I holds for all $(a, b, c)$ ($a, b \ge 0$, $c \ge 1$), then $\crnum(K_{l,m,n}) = \rcrnum(K_{l,m,n}) = H(l,m,n)$ for all $l, m, n \ge 1$.
+\end{theorem}
+
+By establishing Condition~I unconditionally via radial spoke degenerations and column inversions, we prove three families of exact crossing-number theorems.
+
+\begin{theorem}[All $K_{3,m,n}$ and $K_{1,m,n}$]\label{thm:k3mn}
+For all integers $m, n \ge 1$,
+\[
+  \crnum(K_{3,m,n}) = \rcrnum(K_{3,m,n}) = H(3,m,n),
+  \qquad
+  \crnum(K_{1,m,n}) = \rcrnum(K_{1,m,n}) = H(1,m,n).
+\]
+\end{theorem}
+
+\begin{theorem}[All $K_{4,m,n}$ and all-odd $K_{5,2a+1,2b+1}$]\label{thm:k4mn}
+For all integers $m, n \ge 1$ and all integers $a, b \ge 0$,
+\[
+  \crnum(K_{4,m,n}) = \rcrnum(K_{4,m,n}) = H(4,m,n),
+  \qquad
+  \crnum(K_{5,2a+1,2b+1}) = \rcrnum(K_{5,2a+1,2b+1}) = H(5,2a+1,2b+1).
+\]
+\end{theorem}
+
+\begin{theorem}[Computer-free five-row infinite families]\label{thm:k5-families}
+Let $h \ge 1$ be any positive integer.
+\begin{enumerate}
+  \item[\textup{(a)}] For every $d \in \{1, 2, 3, 4, 5\}$ and every $h \ge 1$,
+  \[
+    \crnum(K_{5,2d,2h+1}) = \rcrnum(K_{5,2d,2h+1}) = H(5, 2d, 2h+1).
+  \]
+  \item[\textup{(b)}] For every $d \ge 1$, every $h \ge 1$, and every good drawing $D$ of $K_{5,2d,2h+1}$ whose induced $K_{5,2d}$ subdrawing is convex (its $2d + 5$ vertices lie in arbitrary cyclic order on the boundary of a disk with edges drawn as straight chords),
+  \[
+    \crnum(D) \ge H(5, 2d, 2h+1).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Explicit scope, open frontier, and $\crnum$ vs.\ $\iocr$]\label{rem:scope}
+We emphasize two strict boundaries of our results:
+\begin{enumerate}
+  \item \emph{Open problems:} General $K_{5,2d,2h+1}$ for $d \ge 6$, general even--even $K_{5,2b,2c}$, and Harborth's conjecture for $l \ge 5$ remain \textbf{open}. We make no claim to settle all of $K_{5,m,n}$ or general $K_{l,m,n}$.
+  \item \emph{Ordinary $\crnum$ vs.\ $\iocr$:} Unlike~\cite{Sch26k2mn} (which proves $\iocr = \crnum$ for $K_{2,m,n}$ conditionally on~\cite{SS26}), the three-pencil exterior-square reduction in Section~\ref{sec:reduction} uses \emph{good drawings} essentially: adjacent edges never cross (identifying the local pairing $R_D$ with a linear cut of the vertex rotation) and disjoint edges cross at most once (giving one coordinate per unordered crossing). Thus Theorems~\ref{thm:reduction}--\ref{thm:k5-families} prove Harborth's lower bound for $\crnum$ (and hence $\rcrnum$ via~\cite{Har71,GHLPRY17}), not for $\iocr$.
+\end{enumerate}
+\end{remark}
+
+\paragraph{Methodological attribution and self-containment.}
+The characteristic-$2$ crossing-parity pairing and Lagrange-weight polynomial method used here build directly on the polynomial method for complete and complete bipartite crossing numbers originated by OpenAI~(2026), on the edge-chain crossing pairing and local tournament detector architecture developed by Schaefer and \v{S}tefankovi\v{c}~\cite{SS26} (\texttt{arXiv:2611.21516v1}, November~2026), and on Tutte's foundational algebraic crossing theory~\cite{Tut70}.
+Because all arguments here operate on good drawings, every local tournament is transitive, and every foundational lemma we use---the ribbon-perturbation pairing (Lemma~\ref{lem:ribbon}), the universal transitive local detector (Theorem~\ref{thm:trans-detector}), the characteristic-$2$ variable-coefficient symmetric even-tournament detector (Lemma~\ref{lem:sym-even-detector}), and the boundary family $K_{2,m,n}$ (Appendix~\ref{app:k2mn})---is proved completely inside this manuscript. Thus Theorems~\ref{thm:reduction}--\ref{thm:k5-families} rely on no computer certificates and no unrefereed external theorems; the sole external published ingredients are the straight-line upper bound~\cite{Har71,GHLPRY17} and the classical fact that every $\crnum$-minimal drawing is good.
+Figure~\ref{fig:roadmap} summarizes the logical structure of the paper.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  node distance=7mm and 9mm,
+  box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, inner sep=4pt, minimum height=8mm},
+  thm/.style={draw, thick, rounded corners=2pt, fill=blue!6, align=center, font=\footnotesize\bfseries, inner sep=4pt, minimum height=8mm},
+  arr/.style={-{Latex[length=2mm]}, semithick}
+]
+  \node[box] (sec2) {Sec.\ 2: Foundations\\(Lem.\ \ref{lem:ribbon}, Thm.\ \ref{thm:trans-detector}, Lem.\ \ref{lem:sym-even-detector})};
+  \node[thm, right=14mm of sec2] (sec3) {Sec.\ 3: Thm.\ \ref{thm:reduction}\\Condition~I Reduction\\(3-Pencil + Face Spectrum)};
+  \node[thm, below left=10mm and -12mm of sec2] (sec4) {Sec.\ 4: Thm.\ \ref{thm:k3mn}\\All $K_{1,m,n}$ ($a=0$)\\\& All $K_{3,m,n}$ ($a=1$)};
+  \node[box, below right=10mm and -8mm of sec2] (sec5) {Sec.\ 5: General Odd-Center\\$m>n$, Coupled Grid Eqs.,\\Pole-Free Exclusion ($L \ge 1$)};
+  \node[thm, below=9mm of sec5, xshift=-24mm] (sec6) {Sec.\ 6: Thm.\ \ref{thm:k4mn}\\All $K_{4,m,n}$ ($d=2$)\\\& All-Odd $K_{5,2a+1,2b+1}$};
+  \node[thm, below=9mm of sec5, xshift=26mm] (sec7) {Sec.\ 7: Thm.\ \ref{thm:k5-families}\\$K_{5,2d,2h+1}$ ($d \le 5$)\\\& Convex All-$d$};
+
+  \draw[arr] (sec2) -- (sec3);
+  \draw[arr] (sec2) -- (sec4);
+  \draw[arr] (sec2) -- (sec5);
+  \draw[arr] (sec3) -- (sec4);
+  \draw[arr] (sec3) |- (sec6);
+  \draw[arr] (sec3) |- (sec7);
+  \draw[arr] (sec5) -- (sec6);
+  \draw[arr] (sec5) -- (sec7);
+  \draw[arr] (sec4) -- (sec6);
+\end{tikzpicture}
+\caption{Logical dependency diagram of the self-contained proofs (Appendix~\ref{app:k2mn} supplies the $m, n = 2$ boundary cases $K_{2,m,n}$ directly from Section~\ref{sec:foundations}).}
+\label{fig:roadmap}
+\end{figure}
+
+%=============================================================================
+\section{Self-Contained Characteristic-\texorpdfstring{$2$}{2} Foundations}
+\label{sec:foundations}
+%=============================================================================
+
+Throughout the paper, unless stated otherwise, $\K$ denotes a field of characteristic~$2$ (where $- = +$), $G = (V, E)$ is a finite simple graph, and $\Cyc(G; \K) \subset \K^E$ is the space of $1$-cycles of $G$ (edge chains $c \in \K^E$ with zero boundary $\partial c \in \K^V$, where $(\partial c)_v := \sum_{e \ni v} c(e)$). For any finite set $W$ with pairwise distinct labels $\{w_q\}_{q \in W}$ in a field $\K$, write $\lambda_q^{(W)} := \prod_{r \in W \setminus \{q\}} (w_q - w_r)^{-1}$. By Lagrange interpolation,
+\begin{equation}\label{eq:lagrange}
+  \sum_{q \in W} \lambda_q^{(W)} f(w_q) = 0 \qquad (\forall f \in \K[x],\ \deg f \le |W| - 2),
+\end{equation}
+and $\sum_{q \in W} \lambda_q^{(W)} w_q^{|W|-1} = 1$, $\sum_{q \in W} \lambda_q^{(W)} w_q^{|W|} = \sum_{q \in W} w_q$. For integers $e_1, e_2 \ge 0$, denote $\Pbox_{e_1, e_2} := \operatorname{span}_{\K}\{u^j v^{j'} : 0 \le j \le e_1,\, 0 \le j' \le e_2\}$, with the convention $\Pbox_{e_1, e_2} = \{0\}$ if $e_1 < 0$ or $e_2 < 0$.
+
+\begin{lemma}[Simple-drawing ribbon-perturbation pairing]\label{lem:ribbon}
+Let $D$ be a good drawing of a finite simple graph $G = (V, E)$ in $\mathbb{R}^2$. Around each vertex $v \in V$, choose a local ray segment $\rho_v$ from $v$ lying in one angular gap between incident edges, and let $\prec_v$ be the clockwise linear order on the neighborhood $N_G(v)$ starting from $\rho_v$. Define $R_D : E \times E \to \F_2$ by
+\[
+  R_D(e, f) :=
+  \begin{cases}
+    \mathbf{1}[e \text{ and } f \text{ cross in } D], & \text{if } e \cap f = \emptyset, \\
+    \mathbf{1}[p \prec_v q], & \text{if } e = vp,\; f = vq \text{ share a single vertex } v \; (p \ne q), \\
+    1, & \text{if } e = f,
+  \end{cases}
+\]
+and extend $R_D$ bilinearly to $\K^E \times \K^E \to \K$ over any field $\K$ of characteristic~$2$. Then:
+\begin{enumerate}
+  \item[\textup{(a)}] \emph{(Cycle-tensor orthogonality)} Every tensor $\Psi \in \Cyc(G; \K) \otimes_{\K} \Cyc(G; \K)$ satisfies
+  \[
+    \sum_{e, f \in E} \Psi(e, f)\, R_D(e, f) = 0.
+  \]
+  \item[\textup{(b)}] \emph{(Symmetrization identity)} Every pair of chains $c_1, c_2 \in \K^E$ satisfies $R_D(c_1, c_2) + R_D(c_2, c_1) = \sum_{v \in V} (\partial c_1)_v (\partial c_2)_v$. In particular, $R_D(c_1, c_2) = R_D(c_2, c_1)$ whenever $\partial c_1 = 0$ or $\partial c_2 = 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(a), construct a perturbed copy $D'$ of $D$ in $\mathbb{R}^2$: choose pairwise disjoint closed disks $D_v$ around vertices $v \in V$ (in which incident edges are radial spokes) and disjoint crossing neighborhoods $U_x$ around crossings $x$. Place $v'$ on $\rho_v \cap \operatorname{int}(D_v)$. For each edge $f = vp$, draw $f'$ inside $D_v$ clockwise from $v'$ around $v$ stopping just before spoke $vp$ on its outward left side (crossing every spoke $vq$ with $q \prec_v p$ and not $vp$), symmetrically inside $D_p$ to the outward left side of $pv$ (which is the right side of $vp$ viewed from $v$ to $p$), parallel to $f$ across each $U_x$ (preserving one crossing with the original crossed edge), and with a single transverse side-switch across $f$ at one exterior point outside all $D_v, U_x$. Then for every ordered pair $(e, f) \in E \times E$, the number of transverse intersections $\#(e \cap f')$ equals $R_D(e, f)$. For any $z, z' \in \Cyc(G; \F_2)$, their supports $\Gamma \subset D$ and $\Gamma' \subset D'$ are Eulerian subgraphs meeting only at transverse edge-interior points. Resolving self-intersections inside tiny disks disjoint from $\Gamma \cap \Gamma'$ turns $\Gamma$ and $\Gamma'$ into disjoint unions of simple closed Jordan curves without changing $\#(\Gamma \cap \Gamma')$, so $\sum_{e,f} z(e) z'(f) R_D(e, f) \equiv \#(\Gamma \cap \Gamma') \equiv 0 \pmod 2$ by the Jordan Curve Theorem. Part~(a) follows over $\K$ by bilinearity.
+
+For~(b), check basis edges $(e, f) \in E \times E$: when $e = f$, $R_D(e, e) + R_D(e, e) = 0$ and $\langle \partial e, \partial e \rangle = 2 = 0$ in $\F_2$; when $e = vp, f = vq$ ($p \ne q$), $R_D(e, f) + R_D(f, e) = 1 = \langle \partial e, \partial f \rangle$; when $e \cap f = \emptyset$, $R_D(e, f) = R_D(f, e)$, so both sides vanish. Part~(b) follows by bilinearity.
+\end{proof}
+
+\begin{theorem}[Universal transitive local detector over every field~\cite{Sch26k2mn}]\label{thm:trans-detector}
+Let $\K$ be any field (arbitrary characteristic), let $N \ge 3$, let $w_1, \dots, w_N \in \K$ be any $N$ pairwise distinct elements, and let $e_1, e_2 \ge 0$ satisfy $e_1 + e_2 = N - 3$. Put $V := \{1, \dots, N\}$. Then the bilinear form $\Bform_{N, L_{\mathrm{trans}}} : \Pbox_{e_1, e_2} \times \Pbox_{e_1, e_2} \to \K$ given by
+\[
+  \Bform_{N, L_{\mathrm{trans}}}(F, Q) := \sum_{1 \le p < q \le N} \lambda_p^{(V)} \lambda_q^{(V)} (w_p - w_q)\, F(w_p, w_q)\, Q(w_q, w_p)
+\]
+is non-degenerate on $\Pbox_{e_1, e_2} \times \Pbox_{e_1, e_2}$.
+\end{theorem}
+
+\begin{proof}
+Without loss of generality assume $e_1 \ge e_2 \ge 0$ (swapping the two arguments of $F, Q$ and reversing $(w_1, \dots, w_N)$ negates $\Bform_{N, L_{\mathrm{trans}}}$ and exchanges $(e_1, e_2)$). Write $T(p, q) := \lambda_p^{(V)} \lambda_q^{(V)} (w_p - w_q)\, F(w_p, w_q)\, Q(w_q, w_p)$.
+
+\medskip\noindent\textit{Step 1 (Cyclic invariance and corner reduction).}
+Set $R := \{2, \dots, N\}$ ($|R| = N - 1 \ge 2$). For every $q \in R$, $\lambda_q^{(V)}(w_1 - w_q) = -\lambda_q^{(R)}$, so $\sum_{q=2}^N T(1, q) = -\lambda_1^{(V)} \sum_{q \in R} \lambda_q^{(R)} F(w_1, w_q) Q(w_q, w_1) = 0$ by~\eqref{eq:lagrange}, as $\deg_{w_q}(F(w_1, w_q) Q(w_q, w_1)) \le e_2 + e_1 = |R| - 2$. Symmetrically, $\sum_{p=1}^{N-1} T(p, N) = 0$. Comparing the form for the shifted tuple $(w_2, \dots, w_N, w_1)$ with $\Bform_{N, L_{\mathrm{trans}}}$ changes the sum by $\sum_{p=2}^N T(p, 1) - \sum_{q=2}^N T(1, q) = 0$, so $\Bform_{N, L_{\mathrm{trans}}}$ is invariant under cyclic shifts of $(w_1, \dots, w_N)$. Moreover, adding and subtracting $T(1, N)$ gives the corner reduction
+\[
+  \Bform_{N, L_{\mathrm{trans}}}(F, Q) = \sum_{2 \le p < q \le N-1} T(p, q) - T(1, N).
+\]
+
+\medskip\noindent\textit{Step 2 (Killing $F(w_i, w_{i-1 \bmod N})$).}
+Suppose $F \in \Pbox_{e_1, e_2}$ lies in the left kernel of $\Bform_{N, L_{\mathrm{trans}}}$. Put $k := e_2 + 2 \in \{2, \dots, N - 1\}$, $S_Y := \{2, \dots, e_2 + 1\}$ ($|S_Y| = e_2$), and $S_X^{(0)} := \{k + 1, \dots, N - 1\}$ ($|S_X^{(0)}| = e_1$). Define $Q_0(u, v) := \prod_{r \in S_X^{(0)}}(u - w_r) \prod_{s \in S_Y}(v - w_s) \in \Pbox_{e_1, e_2}$. For every $2 \le p < q \le N - 1$, either $p \in S_Y$ or $q \in S_X^{(0)}$, so $Q_0(w_q, w_p) = 0$. Corner reduction gives $0 = \Bform_{N, L_{\mathrm{trans}}}(F, Q_0) = -T(1, N)$, forcing $F(w_1, w_N) = 0$ (since $1 \notin S_Y, N \notin S_X^{(0)}$). By cyclic invariance, $F(w_i, w_{i-1 \bmod N}) = 0$ for all $i \in \mathbb{Z}/N\mathbb{Z}$.
+
+\medskip\noindent\textit{Step 3 (Forward induction on cyclic distance $d = 1, \dots, e_1$).}
+Assume $F(w_p, w_q) = 0$ whenever $1 \le (q - p) \bmod N \le d - 1$. Put $S_X^{(d)} := \{k + 1, \dots, N\} \setminus \{k + d\}$ (size $e_1$) and $Q_d(u, v) := \prod_{r \in S_X^{(d)}}(u - w_r) \prod_{s \in S_Y}(v - w_s) \in \Pbox_{e_1, e_2}$. Then $N \in S_X^{(d)}$ kills $T(1, N) = 0$, while for $2 \le p < q \le N - 1$, $Q_d(w_q, w_p) \ne 0$ forces $p \ge k$ and $q = k + d$. Every $p \in \{k + 1, \dots, k + d - 1\}$ has $F(w_p, w_{k+d}) = 0$ by the induction hypothesis, leaving $0 = \Bform_{N, L_{\mathrm{trans}}}(F, Q_d) = T(k, k + d)$, hence $F(w_k, w_{k+d}) = 0$ and by cyclic invariance $F(w_i, w_{i+d \bmod N}) = 0$ for all $i$.
+
+\medskip\noindent\textit{Step 4 (Conclusion).}
+For each $i \in V$, $h_i(v) := F(w_i, v)$ of degree $\le e_2$ vanishes at the $e_1 + 1 \ge e_2 + 1$ distinct nodes $\{w_{i-1}, w_{i+1}, \dots, w_{i+e_1}\}$ (mod~$N$), so $h_i \equiv 0$. Thus each $[v^j] F(u, v)$ (degree $\le e_1$) vanishes at all $N > e_1$ nodes, forcing $F \equiv 0$.
+\end{proof}
+
+Notice that for odd $N = 2p - 1$, Theorem~\ref{thm:trans-detector} establishes non-degeneracy of the square box $\Pbox_{p-2, p-2}$ (used throughout Sections~\ref{sec:k3mn}--\ref{sec:k4mn}). For Section~\ref{sec:k5-families}, we also require symmetric even-tournament detectors on $N = 2d$ algebraically independent nodes, which hold even when the polynomial coefficients depend arbitrarily on the nodes.
+
+\begin{lemma}[Characteristic-$2$ derivations and symmetric even-tournament detectors]\label{lem:sym-even-detector}
+Let $d \ge 2$, let $T = \{t_1, \dots, t_{2d}\}$ be algebraically independent over $\F_2$, and let $\K = \F_2(t_1, \dots, t_{2d})(S, Z)$ be a purely transcendental extension by any disjoint set of auxiliary indeterminates. Put $B_p := \lambda_p^{(T)} = \prod_{q \ne p}(t_p + t_q)^{-1}$ and let $L = (L_{pq})$ be any $\F_2$-valued tournament on $\{1, \dots, 2d\}$ ($L_{pq} + L_{qp} = 1$ for $p \ne q$). For $f, g \in \K[x, X]$, define
+\[
+  \Bform(f, g) := \sum_{p \ne q} L_{pq} B_p B_q (t_p + t_q)\, f(t_p, t_q)\, g(t_q, t_p),
+  \qquad
+  \Aform(f, g) := \Bform\bigl((x + X) f,\, g\bigr),
+\]
+and for $g \in \Sym(\Pbox_{d-2, d-2}) := \{f \in \Pbox_{d-2, d-2} : f(x, X) = f(X, x)\}$ (with coefficients in $\K$, allowed to depend arbitrarily on $T$), define $\Phi(g) := \Aform(g, x g)$. Then:
+\begin{enumerate}
+  \item[\textup{(a)}] For every nonzero $g \in \Sym(\Pbox_{d-2, d-2})$, $\Phi(g) \ne 0$.
+  \item[\textup{(b)}] \emph{(Interior square)} If $B \in \Sym(\Pbox_{d-2, d-2})$ satisfies $\Bform(B, Q) = 0$ for all $Q \in \Pbox_{d-2, d-2}$, then $B = 0$.
+  \item[\textup{(c)}] \emph{(Full square)} If $B \in \Sym(\Pbox_{d-1, d-1})$ satisfies $\Bform(B, Q) = 0$ for all $Q \in \Pbox_{d-1, d-2} \cup \{x^{d-1} X^{d-1}\}$, then $B = 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Consider the $\F_2(S, Z)$-derivations $\mathcal{D}_m := \sum_{r=1}^{2d} B_r t_r^m \frac{\partial}{\partial t_r}$ of $\K$ for $0 \le m \le 2d - 1$. In characteristic~$2$, every derivation annihilates every square $c^2 \in \K$ (even when $c$ depends on $T$). We first verify the identities
+\begin{equation}\label{eq:deriv-B}
+  \mathcal{D}_{2i} B_p = 0 \quad (0 \le 2i \le 2d - 2),
+  \qquad
+  \mathcal{D}_{2k+1} B_p = B_p^2 t_p^{2k} \quad (0 \le 2k + 1 \le 2d - 1).
+\end{equation}
+By logarithmic differentiation of $B_p = \prod_{q \ne p}(t_p + t_q)^{-1}$ and polynomial division $t_q^m = t_p^m + (t_p + t_q)\sum_{j=0}^{m-1} t_p^{m-1-j} t_q^j$,
+\[
+  \frac{\mathcal{D}_m B_p}{B_p}
+  = \sum_{q \ne p} \frac{B_p t_p^m + B_q t_q^m}{t_p + t_q}
+  = t_p^m \left(B_p \sum_{q \ne p} \frac{1}{t_p + t_q} + \sum_{q \ne p} \frac{B_q}{t_p + t_q}\right)
+    + \sum_{j=0}^{m-1} t_p^{m-1-j} \sum_{q \ne p} B_q t_q^j.
+\]
+Put $P(x) := \prod_{r=1}^{2d}(x + t_r)$ and $Q_p(x) := P(x)/(x + t_p)$ (so $Q_p(t_p) = B_p^{-1}$ and $Q_p'(t_p)/Q_p(t_p) = \sum_{q \ne p}(t_p + t_q)^{-1}$). Comparing values at $t_q$ ($q \ne p$), value at $t_p$, and first derivative at $t_p$ shows that the degree-$\le 2d$ polynomial obtained by clearing denominators in
+\[
+  \frac{1}{(x + t_p) P(x)}
+  = \frac{B_p}{(x + t_p)^2}
+    + \frac{B_p \sum_{q \ne p}(t_p + t_q)^{-1}}{x + t_p}
+    + \sum_{q \ne p} \frac{B_q (t_p + t_q)^{-1}}{x + t_q}
+\]
+equals $1$ identically; reading off the $x^{2d}$-coefficient yields $B_p \sum_{q \ne p}(t_p + t_q)^{-1} + \sum_{q \ne p} B_q(t_p + t_q)^{-1} = 0$. Meanwhile, for every $0 \le j \le m - 1 \le 2d - 2$, \eqref{eq:lagrange} gives $\sum_{q \ne p} B_q t_q^j = B_p t_p^j$, so $\sum_{j=0}^{m-1} t_p^{m-1-j} (B_p t_p^j) = m B_p t_p^{m-1}$. Multiplying by $B_p$ establishes~\eqref{eq:deriv-B}.
+
+\medskip\noindent\textit{Proof of~\textup{(a)}.}
+Suppose for contradiction that a nonzero $g \in \Sym(\Pbox_{d-2, d-2})$ satisfies $\Phi(g) = 0$, chosen of minimal $x$-degree. Write $G_{pq} := (t_p + t_q) g(t_p, t_q) \in \K$; by symmetry of $g$, $\Phi(g) = \sum_{p \ne q} L_{pq} B_p B_q t_q G_{pq}^2$. For any $0 \le i \le d - 1$ and $0 \le k \le d - 2$, applying $\mathcal{D}_{2i}$ kills $B_p, B_q$, and $G_{pq}^2$ (differentiating only $t_q$) and using $L_{pq}^2 = L_{pq}$ gives
+\[
+  0 = \mathcal{D}_{2i}\Phi(g) = \sum_{p=1}^{2d} B_p \left(\sum_{q \ne p} L_{pq} B_q t_q^i G_{pq}\right)^2.
+\]
+Applying $\mathcal{D}_{2k+1}$ kills the inner square and differentiates only $B_p$, giving
+\[
+  0 = \mathcal{D}_{2k+1}\mathcal{D}_{2i}\Phi(g)
+    = \sum_{p=1}^{2d} B_p^2 t_p^{2k} \left(\sum_{q \ne p} L_{pq} B_q t_q^i G_{pq}\right)^2
+    = \Bform(g, x^i X^k)^2.
+\]
+Hence $\Bform(g, f) = 0$ for all $f \in \Pbox_{d-1, d-2}$. In particular, $\Bform(g, g) = 0$. Since $g$ is symmetric and $L_{pq} + L_{qp} = 1$,
+\begin{equation}\label{eq:sym-diag-sq}
+  0 = \Bform(g, g)
+    = \sum_{p < q} B_p B_q (t_p + t_q)\, g(t_p, t_q)^2
+    = \sum_{p \ne q} B_p B_q t_p\, g(t_p, t_q)^2
+    = \sum_{p=1}^{2d} t_p \bigl(B_p\, g(t_p, t_p)\bigr)^2,
+\end{equation}
+where the last equality adds the diagonal $p = q$ and applies~\eqref{eq:lagrange} in $t_q$ (as $\deg_X(g^2) \le 2d - 4 \le 2d - 2$). Applying $\frac{\partial}{\partial t_j}$ kills every square in $\K$ and yields $(B_j g(t_j, t_j))^2 = 0$, hence $g(t_j, t_j) = 0$ for all $2d$ nodes $t_j$. Since $\deg g(x, x) \le 2d - 4 < 2d$, we get $g(x, x) \equiv 0$, so $g = (x + X) h$ for a nonzero $h \in \Sym(\Pbox_{d-3, d-3})$ of strictly smaller $x$-degree. Because $x h \in \Pbox_{d-2, d-3} \subset \Pbox_{d-1, d-2}$, we obtain $\Phi(h) = \Bform(g, x h) = 0$, contradicting minimality.
+
+\medskip\noindent\textit{Proof of~\textup{(b)}.}
+Take $Q = B$ to get $\Bform(B, B) = 0$. Exactly as in~\eqref{eq:sym-diag-sq}, differentiating with respect to $t_j$ yields $B = (x + X) h$ with $h \in \Sym(\Pbox_{d-3, d-3})$. Then $x h \in \Pbox_{d-2, d-3} \subset \Pbox_{d-2, d-2}$, so $\Phi(h) = \Bform(B, x h) = 0$, forcing $h = 0$ by~(a) and hence $B = 0$.
+
+\medskip\noindent\textit{Proof of~\textup{(c)}.}
+For any $Q \in \Pbox_{d-1, d-2}$, put $Q^t(x, X) := Q(X, x)$. By symmetry of $B$ and $L_{pq} + L_{qp} = 1$, $\Bform(B, Q) + \Bform(B, Q^t) = \sum_{p \ne q} B_p B_q (t_p + t_q) B(t_p, t_q) Q(t_q, t_p) = 0$ by~\eqref{eq:lagrange} in $t_p$, since $\deg_x((x + X) B(x, X) Q(X, x)) \le 1 + (d - 1) + (d - 2) = 2d - 2$ and the diagonal vanishes. Hence $\Bform(B, Q^t) = \Bform(B, Q) = 0$ for all $Q \in \Pbox_{d-1, d-2}$. Together with $Q = x^{d-1} X^{d-1}$, this spans all of $\Pbox_{d-1, d-1}$, so $\Bform(B, B) = 0$. Since $\deg_X(B^2) \le 2d - 2$, \eqref{eq:sym-diag-sq} still holds and forces $B = (x + X) h$ with $h \in \Sym(\Pbox_{d-2, d-2})$. Now $x h \in \Pbox_{d-1, d-2}$, so $\Phi(h) = \Bform(B, x h) = 0$, forcing $h = 0$ by~(a) and hence $B = 0$.
+\end{proof}
+
+%=============================================================================
+\section{Three-Pencil Exterior-Square Reduction and Face-Operator Spectral Bound (Proof of Theorem~\ref{thm:reduction})}
+\label{sec:reduction}
+%=============================================================================
+
+\subsection{Three-Pencil Model, Complementary Spaces, and Cycle Weights}
+
+Let $G = K_{l, m, n}$ have vertex parts $A, B, C$ of sizes $l, m, n \ge 1$ and $N := l + m + n$. Work over the characteristic-$2$ rational function field $\K := \F_2(\{s_i\}_{i \in A}, \{t_j\}_{j \in B}, \{w_k\}_{k \in C})$ in $N$ algebraically independent indeterminates. Associate the lines $\ell_i(X, Y) := Y + s_i$ ($i \in A$), $\ell_j(X, Y) := X + t_j$ ($j \in B$), and $\ell_k(X, Y) := Y + w_k X$ ($k \in C$). Each edge $e$ of $G$ corresponds to the unique intersection point $P_e \in \K^2$ of its two incident lines: $P_{(i, j)} = (t_j, s_i)$, $P_{(i, k)} = (s_i / w_k, s_i)$, and $P_{(j, k)} = (t_j, w_k t_j)$.
+
+For integers $D \ge 0$ and $i_0, j_0, k_0 \ge 0$, define the truncated polynomial space
+\[
+  L = (D; i_0, j_0, k_0) := \operatorname{span}_{\K}\bigl\{\, X^r Y^s : 0 \le r \le D - i_0,\; 0 \le s \le D - j_0,\; k_0 \le r + s \le D \,\bigr\}.
+\]
+Whenever the three excluded corners are disjoint ($i_0 + j_0, i_0 + k_0, j_0 + k_0 \le D + 1$), counting lattice points in the simplex gives
+\begin{equation}\label{eq:hL}
+  h_L := \dim_{\K} L = \binom{D + 2}{2} - \binom{i_0 + 1}{2} - \binom{j_0 + 1}{2} - \binom{k_0 + 1}{2}.
+\end{equation}
+On each vertex line $v$, parametrize the line by the local coordinate $u = X$ (for $v \in A$ or $v \in C$) or $u = Y$ (for $v \in B$), and set the normalization factor $\rho_{L, v}(u) := 1$ for $v \in A \cup B$ and $\rho_{L, v}(u) := u^{k_0}$ for $v \in C$. Then the $2p_v$ (or $\deg v$) edge points incident to $v$ have pairwise distinct, algebraically independent local coordinates $u_e$ (fixing the parameter of $v$), and restricting any $f \in L$ to line $v$ produces $\rho_{L, v}(u)$ times a polynomial in $u$ of degree strictly less than $p_v(L)$, where $p_v(L) = D + 1 - i_0$ for $v \in A$, $D + 1 - j_0$ for $v \in B$, and $D + 1 - k_0$ for $v \in C$.
+
+Now let $P = (D_P; i_P, j_P, k_P)$ and $Q = (D_Q; i_Q, j_Q, k_Q)$ be a \emph{complementary pair} satisfying
+\begin{equation}\label{eq:comp-sum}
+  P + Q = (N - 3;\; l - 1,\; m - 1,\; n - 1),
+\end{equation}
+so that $p_v := p_v(P)$ and $q_v := p_v(Q)$ satisfy $p_v + q_v = \deg(v)$ at every vertex $v$, and $\rho_{P, k}(u) \rho_{Q, k}(u) = u^{n-1}$ at every $k \in C$. For each edge $e$ defined by lines $\ell_1, \ell_2$, let $J_e := \det\frac{\partial(\ell_1, \ell_2)}{\partial(X, Y)}$ ($J_e = 1$ on $AB$ and $BC$, $J_e = w_k$ on $AC$), and define the global edge weight
+\[
+  \mu_e := J_e^{-1} \prod_{\ell \notin \{\ell_1, \ell_2\}} \ell(P_e)^{-1} \in \K^\times.
+\]
+Direct inspection on each vertex star $v$ confirms that
+\begin{equation}\label{eq:mu-star}
+  \mu_e\, \rho_{P, v}(u_e)\, \rho_{Q, v}(u_e) = \kappa_v\, \lambda_e^{(v)} \qquad (\forall e \ni v),
+\end{equation}
+where $\lambda_e^{(v)} = \prod_{e' \ni v, e' \ne e}(u_e + u_{e'})^{-1}$ and $\kappa_v \in \K^\times$ depends only on $v$ (explicitly: $\kappa_i = (\prod_{i' \ne i}(s_i + s_{i'}) \prod_k w_k)^{-1}$ for $i \in A$, $\kappa_j = (\prod_{j' \ne j}(t_j + t_{j'}))^{-1}$ for $j \in B$, and $\kappa_k = (w_k^l \prod_{k' \ne k}(w_k + w_{k'}))^{-1}$ for $k \in C$, where the factor $u^{n-1}$ from the other $C$-lines cancels $\rho_{P,k}\rho_{Q,k}$ and $J_{(i,k)} = w_k$ supplies the missing $w_k$ factor). Consequently, for every $f \in P$ and $g \in Q$, the weighted edge vector $(\mu_e f(P_e) g(P_e))_{e \in E}$ lies in $\Cyc(G; \K)$: at each vertex $v$, $\sum_{e \ni v} \mu_e f(P_e) g(P_e) = \kappa_v \sum_{e \ni v} \lambda_e^{(v)} \tilde{f}_v(u_e) \tilde{g}_v(u_e) = 0$ by~\eqref{eq:lagrange}, because $\deg(\tilde{f}_v \tilde{g}_v) \le (p_v - 1) + (q_v - 1) = \deg(v) - 2$. Moreover, edge evaluation $f \mapsto (f(P_e))_{e \in E}$ is injective on $P$ (and on $Q$) whenever $D_P < N$ and $p_v \le \deg(v)$ at every vertex (vanishing on all edges forces vanishing on every vertex line by univariate interpolation, hence divisibility by $\prod_v \ell_v$ of degree $N > D_P$).
+
+\subsection{Local Star Bilinear Forms}
+
+Fix a vertex $v$ of degree $m_v = p + q$ ($p, q \ge 1$, $|p - q| \le 1$) in a good drawing $D$, with distinct algebraically independent local node coordinates $u_0, u_1, \dots, u_{m_v-1}$ ordered by a linear cut of the clockwise rotation at $v$. Write $\lambda_r := \prod_{s \ne r}(u_r + u_s)^{-1}$. Define the local bilinear form
+\begin{equation}\label{eq:local-B}
+  B_v(F, Z) := \sum_{0 \le r < s < m_v} \lambda_r \lambda_s\, F(u_r, u_s)\, Z(u_s, u_r)
+\end{equation}
+for $F \in \bigwedge^2 \K[u]_{< p}$ (alternating polynomials of degree $< p$ in each slot) and $Z \in \K[u]_{< q} \otimes \K[u]_{< q}$.
+
+\begin{lemma}[Local star rank and kernel]\label{lem:local-star}
+For every $p, q \ge 1$ with $|p - q| \le 1$, every alternating $Z \in \bigwedge^2 \K[u]_{< q}$ lies in the right kernel $\ker_R B_v$. Furthermore:
+\begin{enumerate}
+  \item[\textup{(a)}] \emph{($p = q$, even degree $2p$):} $\rankop B_v = \binom{p}{2}$, and $\ker_R B_v$ has dimension $\binom{p}{2} + p$. Every $Z \in \ker_R B_v$ has its weighted diagonal $(\lambda_r Z(u_r, u_r))_{r=0}^{2p-1}$ constant on each opposite pair $\{r, r + p\}$; conversely, if $Z \in \ker_R B_v$ has $Z(u_r, u_r) = 0$ for all $r$, then $Z$ is alternating.
+  \item[\textup{(b)}] \emph{($p = q + 1$, odd degree $2q + 1$):} $\rankop B_v = \binom{q + 1}{2}$, and $\ker_R B_v = \bigwedge^2 \K[u]_{< q}$. In particular, every $Z \in \ker_R B_v$ has $Z(u_r, u_r) = 0$ for all $r$.
+  \item[\textup{(c)}] \emph{($q = p + 1$, odd degree $2p + 1$):} If $Z \in \ker_R B_v$ satisfies $Z(u_r, u_r) = 0$ for all $r$, then $Z$ is alternating.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For any $F = f \wedge g \in \bigwedge^2 \K[u]_{< p}$ and any alternating $Z$, symmetry $Z(u_s, u_r) = Z(u_r, u_s)$ and $Z(u_r, u_r) = 0$ give
+\[
+  B_v(f \wedge g, Z) = \sum_{r \ne s} \lambda_r \lambda_s f(u_r) g(u_s) Z(u_s, u_r) = \sum_{r, s} \lambda_r \lambda_s f(u_r) g(u_s) Z(u_s, u_r) = 0
+\]
+by~\eqref{eq:lagrange}, since $\deg_r(f(u_r) Z(u_s, u_r)) \le (p - 1) + (q - 1) = m_v - 2$.
+
+\medskip\noindent\textit{Part~\textup{(a)} ($p = q$).}
+When $p = 1$, $B_v = 0$, $\lambda_0 = \lambda_1 = (u_0 + u_1)^{-1}$, and $Z$ is constant, so the claim holds trivially. For $p \ge 2$, specialize $u_r = \tau_r$ and $u_{r+p} = \tau_r + \varepsilon$ ($0 \le r < p$) for distinct $\tau_0, \dots, \tau_{p-1}$, and multiply $B_v$ by $\varepsilon^2$. As $\varepsilon \to 0$, both $\varepsilon \lambda_r$ and $\varepsilon \lambda_{r+p}$ converge to $c_r := \prod_{s \ne r}(\tau_r + \tau_s)^{-2} \ne 0$. Within-pair terms $(r, r+p)$ vanish by $F(\tau_r, \tau_r) = 0$. For $0 \le r < s < p$, the four ordered pairs $(r, s), (r, s+p), (s, r+p), (r+p, s+p)$ satisfy $r < s < r+p < s+p$, so three contribute $Z(\tau_s, \tau_r)$ and one contributes $Z(\tau_r, \tau_s)$, collapsing in characteristic~$2$ to
+\[
+  \lim_{\varepsilon \to 0} \varepsilon^2 B_v(F, Z)
+  = \sum_{0 \le r < s < p} c_r c_s\, F(\tau_r, \tau_s)\,\bigl(Z(\tau_s, \tau_r) + Z(\tau_r, \tau_s)\bigr).
+\]
+By interpolation on the $p$ nodes $\tau_0, \dots, \tau_{p-1}$, this limiting form has full rank $\binom{p}{2}$, so $\rankop B_v = \binom{p}{2}$ over $\K$ and $\dim \ker_R B_v = p^2 - \binom{p}{2} = \binom{p}{2} + p$.
+
+Moreover, $B_v$ is invariant under cyclic shifts of $(u_0, \dots, u_{2p-1})$: shifting $u_0$ to the end changes $B_v(F, Z)$ by $\sum_{s=1}^{2p-1} \lambda_0 \lambda_s (F(u_0, u_s) Z(u_s, u_0) + F(u_s, u_0) Z(u_0, u_s)) = 0$ via~\eqref{eq:lagrange} and $F(u_0, u_0) = 0$. For the opposite pair $\{0, p\}$, put $f_0(u) := \prod_{s=p+1}^{2p-1}(u + u_s)$ and $g_0(u) := \prod_{s=1}^{p-1}(u + u_s)$ (both of degree $p - 1$), and $Q_0 := f_0 \otimes g_0$. In $B_v(F, Q_0) = \sum_{r < s} \lambda_r \lambda_s F(u_r, u_s) f_0(u_s) g_0(u_r)$, $g_0(u_r) \ne 0$ requires $r \in \{0, p, \dots, 2p-1\}$ and $f_0(u_s) \ne 0$ requires $s \in \{0, \dots, p\}$, leaving only $r = 0$, $1 \le s \le p$; adding the zero terms $s = 0$ and $s > p$ gives $B_v(F, Q_0) = \lambda_0 g_0(u_0) \sum_{s=0}^{2p-1} \lambda_s F(u_0, u_s) f_0(u_s) = 0$ by~\eqref{eq:lagrange}. The weighted diagonal $\lambda_r Q_0(u_r, u_r)$ vanishes for $r \notin \{0, p\}$ and equals $(u_0 + u_p)^{-1} \ne 0$ at both $r = 0$ and $r = p$. Rotating by cyclic invariance yields $p$ lifts in $\ker_R B_v$ with disjoint opposite-pair diagonal supports; together with $\bigwedge^2 \K[u]_{< p}$ they span all $\binom{p}{2} + p$ dimensions of $\ker_R B_v$, proving~(a).
+
+\medskip\noindent\textit{Part~\textup{(b)} ($p = q + 1$).}
+Suppose $F \in \ker_L B_v$. Since $F$ is alternating, $F(x, y) = (x + y) f(x, y)$ with $f$ symmetric of degrees $< q$. Testing $Z = f$ gives
+\[
+  0 = B_v(F, f) = \sum_{0 \le r < s \le 2q} \lambda_r \lambda_s (u_r + u_s)\, f(u_r, u_s)^2 = \sum_{r=0}^{2q} u_r \lambda_r^2 f(u_r, u_r)^2
+\]
+by~\eqref{eq:lagrange} in $u_s$ ($\deg(f^2) \le 2q - 2 < 2q$). Differentiating with respect to each independent node $u_r$ kills all squares in $\K$ (even when the coefficients of $f$ depend on the nodes) and yields $f(u_r, u_r) = 0$ for all $2q + 1$ nodes, forcing $(x + y) \mid f$, so $f \in \bigwedge^2 \K[u]_{< q}$. If $q = 1$, this already gives $f = 0$. If $q \ge 2$, view the restriction of $B_v$ to inputs $F = (x + y) f$ ($f \in \bigwedge^2 \K[u]_{< q}$, dimension $\binom{q}{2}$) against $Z \in \K[u]_{< q}^{\otimes 2}$ as a matrix over $\F_2(u_0, \dots, u_{2q})$. Specialize $u_r = \tau_r, u_{r+q} = \tau_r + \varepsilon$ ($0 \le r < q$) with singleton $u_{2q} = \tau_\infty$ (pairwise distinct $\tau_0, \dots, \tau_{q-1}, \tau_\infty$) and multiply the matrix by $\varepsilon^2$. As $\varepsilon \to 0$, the singleton terms carry only $\varepsilon^1$ and vanish, leaving the limiting bilinear form $\sum_{0 \le r < s < q} c'_r c'_s (\tau_r + \tau_s) f(\tau_r, \tau_s)(Z(\tau_s, \tau_r) + Z(\tau_r, \tau_s))$ (with $c'_r \ne 0$), whose matrix has full row rank $\binom{q}{2}$ by interpolation on $\tau_0, \dots, \tau_{q-1}$. Therefore a $\binom{q}{2} \times \binom{q}{2}$ minor is nonzero in the specialization, hence nonzero over $\F_2(u_0, \dots, u_{2q})$ and over any extension $\K$. Thus the restricted matrix has trivial left kernel over $\K$, forcing $f = 0$. Consequently $\rankop B_v = \binom{q+1}{2}$ and $\dim \ker_R B_v = q^2 - \binom{q+1}{2} = \binom{q}{2} = \dim \bigwedge^2 \K[u]_{< q}$.
+
+\medskip\noindent\textit{Part~\textup{(c)} ($q = p + 1$).}
+Every $Z \in \K[u]_{< p+1}^{\otimes 2}$ with $Z(u_r, u_r) = 0$ at all $2p + 1$ nodes satisfies $(x + y) \mid Z$ (since $\deg Z(x, x) \le 2p < 2p + 1$), so $Z(x, y) = (x + y) f(x, y)$ with $f \in \K[u]_{< p}^{\otimes 2}$. When $p = 1$, $f$ is constant so $Z$ is alternating. When $p \ge 2$, the $\binom{p+1}{2}$-dimensional subspace of symmetric $f$ (alternating $Z$) already lies in $\ker_R B_v$. Consider the induced matrix of $B_v$ over $\F_2(u_0, \dots, u_{2p})$ pairing $\bigwedge^2 \K[u]_{< p}$ with the $\binom{p}{2}$-dimensional quotient $\K[u]_{< p}^{\otimes 2} / \Sym(\K[u]_{< p}^{\otimes 2})$. Rescaling by $\varepsilon^2$ and passing to the $p$-pair-plus-singleton collision limit yields $\sum_{0 \le r < s < p} c'_r c'_s F(\tau_r, \tau_s)(\tau_r + \tau_s)(f(\tau_r, \tau_s) + f(\tau_s, \tau_r))$, which has full column rank $\binom{p}{2}$ by interpolation on $\tau_0, \dots, \tau_{p-1}$. Hence the generic matrix has full column rank $\binom{p}{2}$ over $\F_2(u_0, \dots, u_{2p})$ (and over $\K$), so the right kernel on zero-diagonal $Z$ consists precisely of the alternating tensors.
+\end{proof}
+
+\subsection{Exterior-Square Crossing Bound and Mixed-Parity Splits}
+
+Let $D$ be a good drawing of $K_{l,m,n}$ with $w = w(D)$ unordered crossings, and let $P, Q$ be a complementary pair~\eqref{eq:comp-sum}. Let $W_P := \bigwedge^2 P$ (dimension $T_P := \binom{h_P}{2}$) and $W_Q := \bigwedge^2 Q$ (dimension $T_Q := \binom{h_Q}{2}$). Let $R_P : W_P \to \bigoplus_{v \in V} \bigwedge^2 \K[u]_{< p_v}$ (codomain dimension $U_P := \sum_{v \in V} \binom{p_v}{2}$) be simultaneous normalized restriction to vertex lines, and let $X_P : W_P \to \K^w$ evaluate each $F \in W_P$ at $(P_e, P_f)$ on the $w$ unordered crossing pairs $\{e, f\}$ (well-defined in characteristic~$2$ since $F(P_e, P_f) = F(P_f, P_e)$). Define $R_Q, X_Q, U_Q$ analogously, and set
+\[
+  r_P := \rankop R_P, \quad r_Q := \rankop R_Q, \quad b_P := \rankop X_P, \quad b_Q := \rankop X_Q,
+\]
+\[
+  k_P := \dim(\ker R_P \cap \ker X_P), \qquad k_Q := \dim(\ker R_Q \cap \ker X_Q).
+\]
+By bivariate interpolation on each vertex line, $\ker R_P$ consists exactly of those $F \in W_P$ vanishing on all adjacent edge pairs.
+
+Define the weighted crossing pairing $G : W_P \times W_Q \to \K$ of rank $g := \rankop G$ by
+\[
+  G(F, F') := \sum_{\{e, f\} \text{ cross}} \mu_e \mu_f\, F(P_e, P_f)\, F'(P_e, P_f),
+\]
+and define the symmetrization surjection $J : Q \otimes Q \to W_Q$ by $J(Z) := Z + Z^t$. Let $Y : Q \otimes Q \to \bigoplus_{v \in V} (\bigwedge^2 \K[u]_{< p_v})^*$ send $Z$ to the tuple of functionals $F_v \mapsto \kappa_v^2 B_v(F_v, Z_v)$ (where $Z_v$ is the normalized restriction of $Z$ to vertex line $v$).
+
+\begin{lemma}[Master crossing inequality]\label{lem:master-bound}
+For every good drawing $D$ of $K_{l, m, n}$ and every complementary pair $(P, Q)$ satisfying~\eqref{eq:comp-sum} with $|p_v - q_v| \le 1$ at every vertex $v$:
+\begin{enumerate}
+  \item[\textup{(a)}] For all $F \in W_P$ and $Z \in Q \otimes Q$, $G(F, J(Z)) = \langle R_P(F), Y(Z) \rangle$.
+  \item[\textup{(b)}] Let $L \ge 0$ be an upper bound on the dimension of the space of weighted diagonal vectors $\alpha(Z) := (\mu_e Z(P_e, P_e))_{e \in E}$ as $Z$ ranges over $\ker Y$. Assume that at every vertex $v$ with $p_v = q_v$ where $\alpha_e(Z)$ can be nonzero on incident edges $e \ni v$, we have $\rho_{P, v} = \rho_{Q, v}$. Then
+  \begin{equation}\label{eq:master-w}
+    w(D) \;\ge\; T_P + T_Q - U_P + h_Q - L - k_P - k_Q.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(a), the tensor $\Psi(e, f) := \mu_e \mu_f F(P_e, P_f) Z(P_f, P_e)$ is a sum of pure tensors of $1$-cycles by~\eqref{eq:mu-star} and~\eqref{eq:lagrange}, so $\sum_{e,f \in E} \Psi(e, f) R_D(e, f) = 0$ by Lemma~\ref{lem:ribbon}(a). Equal edges vanish because $F(P_e, P_e) = 0$. Since $D$ is good, adjacent edges never cross, so adjacent pairs at each vertex $v$ contribute $\kappa_v^2 B_v(F_v, Z_v) = \langle R_P(F)_v, Y(Z)_v \rangle$ by~\eqref{eq:mu-star}. Each unordered crossing $\{e, f\}$ contributes both orders $(e, f)$ and $(f, e)$, summing to $\mu_e \mu_f F(P_e, P_f)(Z(P_f, P_e) + Z(P_e, P_f)) = \mu_e \mu_f F(P_e, P_f) J(Z)(P_e, P_f)$, yielding $G(F, J(Z)) = \langle R_P(F), Y(Z) \rangle$.
+
+For~(b), consider the linear map $\Theta : Q \otimes Q \to (\operatorname{im} R_Q) \oplus \K^E$ given by $\Theta(Z) := (R_Q(J(Z)), \alpha(Z))$. Since $J : Q \otimes Q \to W_Q$ is surjective, $R_Q \circ J$ has rank $r_Q$, while on $\ker J$ (symmetric tensors) the pure basis squares $q_i \otimes q_i$ ($1 \le i \le h_Q$) have $\alpha(q_i \otimes q_i)_e = \mu_e q_i(P_e)^2$, which are linearly independent because edge evaluation on $Q$ is injective and squaring preserves nonzero minors in characteristic~$2$. Hence $\rankop \Theta \ge r_Q + h_Q$. On $\ker Y$, by Lemma~\ref{lem:local-star} and the rescaling identity $\lambda_e^{(v)} Z_v(u_e, u_e) = \mu_e Z(P_e, P_e) \rho_{P,v}(u_e) / (\kappa_v \rho_{Q,v}(u_e))$ (where $\rho_{P,v} = \rho_{Q,v}$ whenever $p_v = q_v$ and $\alpha_e \ne 0$), vanishing of $\alpha(Z)$ forces every local restriction $Z_v$ to be alternating and hence $R_Q(J(Z)) = 0$. Thus $\dim \Theta(\ker Y) \le L$, giving $\rankop Y \ge r_Q + h_Q - L$.
+
+By~(a), composing $Y$ with $R_P^t$ loses at most $\dim(\ker R_P^t) = U_P - r_P$, so $g = \rankop G \ge r_P + r_Q + h_Q - L - U_P$. On the $w$-dimensional crossing space $\K^w$ equipped with the non-degenerate diagonal form $\operatorname{diag}(\mu_e \mu_f)$, any pair of subspaces $A_1 := \operatorname{im} X_P$ (dim $b_P$) and $A_2 := \operatorname{im} X_Q$ (dim $b_Q$) whose restricted pairing has rank $g$ satisfies $w \ge b_P + b_Q - g$ (the left radical in $A_1$ has dimension $b_P - g$ and lies in $A_2^\perp$, of dimension $w - b_Q$). By~(a), $X_P(\ker R_P)$ lies in the left radical of $G$, so $b_P - g \ge \dim X_P(\ker R_P) = T_P - r_P - k_P$. Symmetrically, interchanging $P$ and $Q$ gives $b_Q - g \ge T_Q - r_Q - k_Q$. Adding these two inequalities and substituting $g \ge r_P + r_Q + h_Q - L - U_P$ yields
+\[
+  w \ge (b_P - g) + (b_Q - g) + g \ge T_P + T_Q - U_P + h_Q - L - k_P - k_Q. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:reduction}\textup{(a)}, \textup{(b)}, and \textup{(d)}]
+Write $d := a + b + c$. All dimension identities below are exact polynomial identities in $(a, b, c)$ of degree at most $4$ verified directly from~\eqref{eq:harborth} and~\eqref{eq:hL}.
+
+\medskip\noindent\textit{Part~\textup{(a)} (Two odd parts: $K_{2a+1, 2b+1, 2c}$, $a, b \ge 0$, $c \ge 1$).}
+Take $P = (d; a, b, c) = P_{a,b,c}$ and $Q = (d - 1; a, b, c - 1)$. Then $p_v = q_v + 1$ for $v \in A \cup B$ and $p_v = q_v$ for $v \in C$. By Lemma~\ref{lem:local-star}(b), every $Z \in \ker Y$ has zero diagonal on every edge touching $A$ or $B$---which is \emph{every} edge of $K_{2a+1, 2b+1, 2c}$---so $L = 0$ (and the $\rho_{P,v} = \rho_{Q,v}$ condition at $v \in C$ holds vacuously since $\alpha_e(Z) = 0$ everywhere). Direct algebraic substitution yields $T_P + T_Q - U_P + h_Q = H(2a+1, 2b+1, 2c)$. Moreover, multiplying by $Y$ embeds $Q \hookrightarrow P$ (increasing $D_Q = d - 1$ to $D_P = d$, $k_Q = c - 1$ to $k_P = c$, and the $Y$-exponent cap from $a + c - 1$ to $a + c$, while preserving the $X$-exponent cap $\le b + c - 1 < b + c$), and its induced injective map $\bigwedge^2 Q \hookrightarrow \bigwedge^2 P$ preserves all adjacent and crossing zeros (in fact $Y$ is nonzero at every edge point $P_e$, since $s_i \ne 0$ and $w_k t_j \ne 0$). Thus $k_Q \le k_P$, so Lemma~\ref{lem:master-bound} gives $w(D) \ge H(2a+1, 2b+1, 2c) - 2 k_P$. Condition~I asserts $k_P = 0$.
+
+\medskip\noindent\textit{Part~\textup{(b)} (One odd part: $K_{2a+1, 2b, 2c}$, $a \ge 0$, $b, c \ge 1$).}
+Take $P = (d - 1; a, b - 1, c)$ and $Q = (d - 1; a, b, c - 1)$. Then $p_v = q_v$ at $A$ (where $\rho_{P,v} = \rho_{Q,v} = 1$), $p_v = q_v + 1$ at $B$, and $q_v = p_v + 1$ at $C$. By Lemma~\ref{lem:local-star}(b), every $Z \in \ker Y$ has $\alpha_e(Z) = 0$ on all $AB$ and $BC$ edges, leaving only $AC$ edges. At each $v \in A$ ($\deg v = 2b + 2c$, with $2c$ neighbors in $C$), Lemma~\ref{lem:local-star}(a) forces $\alpha(Z)$ to be constant on opposite edge pairs at $v$; every opposite $BC$ pair (joining a $B$-neighbor to a $C$-neighbor) forces its $C$-edge diagonal to be zero, while opposite $CC$ pairs contribute one free parameter per pair. Letting $t$ count opposite $BC$ pairs summed over $v \in A$, the number of opposite $CC$ pairs is $(2a + 1)c - t/2$, so we may take $L = (2a + 1)c - t/2$. Direct substitution yields $T_P + T_Q - U_P + h_Q = H(2a+1, 2b, 2c) + (2a + 1)c$, so Lemma~\ref{lem:master-bound} gives
+\[
+  w(D) \;\ge\; H(2a+1, 2b, 2c) + \frac{t}{2} - k_P - k_Q.
+\]
+Deleting one vertex of $B$ from $K_{2a+1, 2b, 2c}$ leaves $K_{2a+1, 2b-1, 2c}$ with $P = P_{a, b-1, c}$ identically unchanged (the deleted $t_j$ is a pure transcendental extension, preserving zero kernel), so Condition~I on $K_{2a+1, 2b-1, 2c}$ gives $k_P = 0$. Symmetrically, deleting one vertex of $C$ and permuting colors $B \leftrightarrow C$ (a projective coordinate permutation $(X : Y : Z) \mapsto (X : Z : Y)$, which inverts parameters while preserving algebraic independence and rescales edge evaluations by nonzero scalars) identifies $Q$ with $P_{a, c-1, b}$ on $K_{2a+1, 2c-1, 2b}$, so Condition~I there gives $k_Q = 0$. Since $t \ge 0$, $w(D) \ge H(2a+1, 2b, 2c)$.
+
+\medskip\noindent\textit{Part~\textup{(d)} (All even parts: $K_{2a, 2b, 2c}$, $a, b, c \ge 1$).}
+Set $N = 2a + 2b + 2c \ge 6$. Deleting each vertex of $D$ in turn counts every crossing exactly $N - 4 \ge 2$ times, giving
+\[
+  (N - 4) w(D) \ge 2a\,\crnum(K_{2a-1, 2b, 2c}) + 2b\,\crnum(K_{2a, 2b-1, 2c}) + 2c\,\crnum(K_{2a, 2b, 2c-1}).
+\]
+Substituting $z(2k) = k(k - 1)$, $z(2k - 1) = (k - 1)^2$, and $\lfloor (2r)(2s - 1)/2 \rfloor = r(2s - 1)$ into~\eqref{eq:harborth} gives the exact polynomial identity
+\[
+  (N - 4) H(2a, 2b, 2c) = 2a H(2a - 1, 2b, 2c) + 2b H(2a, 2b - 1, 2c) + 2c H(2a, 2b, 2c - 1).
+\]
+Dividing by $N - 4 > 0$ proves~(d).
+\end{proof}
+
+\subsection{Face-Operator Spectral Bound for All-Odd Graphs}
+
+Now let $G = K_{2a+1, 2b+1, 2c+1}$ ($a, b, c \ge 0$), $d := a + b + c$, and take the self-complementary space $P = Q = V := (d; a, b, c)$ of dimension $h := h_V = 1 + a + b + c + ab + ac + bc$. Here $p_v = q_v = \deg(v)/2$ at every vertex, $T := \binom{h}{2}$, $U := \sum_v \binom{p_v}{2}$, and direct calculation gives $2T - U = H(2a+1, 2b+1, 2c+1)$. Let $x_e \in \K^h$ be the column vector of basis evaluations of $V$ at $P_e$, so a tensor $Q \in V \otimes V$ is identified with its $h \times h$ matrix with $Q_{ef} := x_e^t Q x_f$.
+
+Planarize the good drawing $D$ by placing a $4$-valent vertex at each crossing, and label every segment of an original edge $e$ with the symmetric rank-$1$ matrix $\mu_e x_e x_e^t$. Around every original vertex $v$, the sum of segment labels is $\sum_{e \ni v} \mu_e x_e x_e^t = 0$ by~\eqref{eq:mu-star} and~\eqref{eq:lagrange}, and around every crossing each edge appears twice (summing to $0$ in characteristic~$2$). Integrating along dual paths from the exterior face ($S_{f_0} := 0$) therefore assigns a well-defined symmetric $h \times h$ \emph{face matrix} $S_f$ to every face $f$ of the planarized drawing such that
+\begin{equation}\label{eq:face-jump}
+  S_f + S_{f'} = \mu_e x_e x_e^t \qquad \text{whenever faces } f, f' \text{ meet across a segment of } e.
+\end{equation}
+
+\begin{lemma}[Face-operator spectral bound]\label{lem:face-spectrum}
+Let $D' \subset \K^E$ be the linear space of all diagonal vectors $\alpha = (\mu_e Q_{ee})_{e \in E}$ arising from pairs $(Q, F)$ where $Q \in \ker Y$ and $F \in W_V = \bigwedge^2 V$ satisfies $X(F) = 0$ and $R(F) = R(J(Q))$. Then:
+\begin{enumerate}
+  \item[\textup{(a)}] For every such pair $(Q, F)$, there exists an $h \times h$ matrix $M$ over $\K$ such that $M x_e = S_f F x_e + \alpha_e x_e$ for every edge $e$ and every face $f$ incident to a segment of $e$.
+  \item[\textup{(b)}] All face operators $N_f := M + S_f F$ share the same monic degree-$h$ characteristic polynomial, every $\alpha_e$ is a root of that polynomial, and consequently $\dim_{\K} D' \le h$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+First we check that $y_e := S_f F x_e + \alpha_e x_e$ is independent of the choice of face $f$ along $e$. Crossing a segment of $e$ adds $\mu_e x_e x_e^t F x_e = 0$ since $F$ is alternating ($x_e^t F x_e = 0$). Crossing an intersecting edge $j$ adds $\mu_j x_j x_j^t F x_e = 0$ since $X(F) = 0$ ($x_j^t F x_e = 0$).
+
+To see that $y_e = M x_e$ for a single $h \times h$ matrix $M$, we verify two claims:
+\begin{enumerate}
+  \item \emph{Local star code self-duality:} At any vertex $v$ of degree $2p = 2p_v$, order the incident edges $e_1, \dots, e_{2p}$ clockwise starting from the cut at $v$ and abbreviate $x_i := x_{e_i}$, $\mu_i := \mu_{e_i}$, $Q_{ij} := x_i^t Q x_j$. On $A$, every power $X^r$ ($0 \le r \le b + c$) occurs on restriction by taking $X^r Y^{\max(0, c - r)} \in V$; symmetrically on $B$; and on $C$, every total degree $c \le m \le a + b + c$ occurs as $X^r Y^{m-r}$ with $0 \le r \le b + c$ and $0 \le m - r \le a + c$. Hence the $h \times 2p$ matrix $(x_1, \dots, x_{2p})$ has row space equal to the full $p$-dimensional local normalized code $\mathcal{C}_v := \rho_v \cdot \K[u]_{< p}$. By the cycle identity $\sum_i \mu_i x_i x_i^t = 0$, $\mathcal{C}_v$ is self-orthogonal under the non-degenerate diagonal form $\operatorname{diag}(\mu_i)$, hence self-dual since $\dim \mathcal{C}_v = p = \frac{1}{2}(2p)$. Thus every coordinate of $(y_1, \dots, y_{2p})$ lies in $\mathcal{C}_v$ if and only if $\sum_{i=1}^{2p} \mu_i y_i x_i^t = 0$.
+
+  Choose the face $f_i$ immediately preceding $e_i$ clockwise around $v$, so $S_{f_i} = S_0 + \sum_{j < i} \mu_j x_j x_j^t$. The $S_0$ contribution is $S_0 F \sum_i \mu_i x_i x_i^t = 0$. Using $R(F) = R(J(Q))$ (so $x_j^t F x_i = Q_{ji} + Q_{ij}$ for $j < i$), the remaining sum is
+  \begin{equation}\label{eq:gluing-sum}
+    \sum_{i=1}^{2p} \mu_i y_i x_i^t
+    = \sum_{j < i} \mu_j \mu_i x_j x_i^t (Q_{ij} + Q_{ji}) + \sum_{i=1}^{2p} \mu_i^2 x_i x_i^t Q_{ii}.
+  \end{equation}
+  Put $A := \sum_{j < i} \mu_j \mu_i x_j x_i^t Q_{ij}$. Because $Y(Q) = 0$, contracting $A$ against any alternating tensor $u \wedge w$ ($u, w \in \K^h$) yields $\sum_{j < i} \mu_j \mu_i (u^t x_j w^t x_i + w^t x_j u^t x_i) Q_{ij} = \kappa_v^2 B_v(u \wedge w, Q_v) = 0$, so $A$ is symmetric ($A = A^t$). On the other hand, $0 = (\sum_j \mu_j x_j x_j^t) Q^t (\sum_i \mu_i x_i x_i^t) = \sum_{j, i} \mu_j \mu_i x_j x_i^t Q_{ji}$ splits into $j < i$, $j = i$, and $j > i$ (which equals $A^t$). Therefore~\eqref{eq:gluing-sum} equals $A + A^t = 0$ in characteristic~$2$.
+
+  \item \emph{Global interpolation:} We show that the space of scalar edge assignments belonging to $\mathcal{C}_v$ at every vertex $v$ has dimension at most $h$ (hence equals the row space of $(x_e)_{e \in E}$, since edge evaluation on $V$ is injective). Expose $a$ vertices $A_0 \subset A$, then $b$ vertices $B_0 \subset B$, then $c$ vertices $C_0 \subset C$. Each vertex in $A_0$ has $p_A = b + c + 1$ free values; each in $B_0$ already has $a$ edges to $A_0$ prescribed and takes $p_B - a = c + 1$ values; each in $C_0$ already has $a + b$ edges prescribed and takes $p_C - (a + b) = 1$ value. The sum is $a(b + c + 1) + b(c + 1) + c = h - 1$. Expose one further vertex $a^* \in A \setminus A_0$: it has $b + c = p_A - 1$ edges prescribed and takes at most $1$ value (total $h$). Every remaining vertex in $B \setminus B_0$ now has $(a + 1) + c = p_B$ edges prescribed, uniquely determining its entire star by univariate interpolation in $\mathcal{C}_v$; then every vertex in $C \setminus C_0$ has $(a + 1) + (2b + 1) \ge p_C$ edges prescribed, uniquely determining its star; finally every remaining vertex in $A$ has $(2b + 1) + (2c + 1) \ge p_A$ edges prescribed. Applying this coordinatewise to $y_e$ produces $M$ with $M x_e = y_e$, proving~(a).
+\end{enumerate}
+
+For~(b), if faces $f, f'$ meet across a segment of $e$, then $N_f + N_{f'} = \mu_e x_e x_e^t F$. By~(a), $N_f x_e = \alpha_e x_e = N_{f'} x_e$ (since $x_e^t F x_e = 0$), and both $N_f, N_{f'}$ induce the exact same linear operator on the quotient $\K^h / \operatorname{span}(x_e)$. By block triangularity, $\det(t I + N_f) = \det(t I + N_{f'})$. Since the planar dual is connected and every $x_e \ne 0$, all $N_f$ share a single monic characteristic polynomial of degree $h$, and every $\alpha_e$ is a root of it, so $\alpha$ takes at most $h$ distinct coordinate values. Since $D'$ is a linear subspace of $\K^E$ over the infinite field $\K$, choosing $\dim D'$ coordinates projecting $D'$ onto $\K^{\dim D'}$ allows assigning pairwise distinct values to those coordinates, forcing $\dim D' \le h$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:reduction}\textup{(c)}]
+Let $D_{\mathrm{all}} := \{\alpha(Q) : Q \in \ker Y\} \subset \K^E$, with $d_{\mathrm{all}} := \dim D_{\mathrm{all}}$, and let $d' := \dim D' \le h$ by Lemma~\ref{lem:face-spectrum}(b). As in Lemma~\ref{lem:master-bound}, the map $Q \mapsto (R(J(Q)), \alpha(Q))$ has global rank $\ge r + h$ and rank $d_{\mathrm{all}}$ on $\ker Y$ (by Lemma~\ref{lem:local-star}(a)), giving $\rankop Y \ge r + h - d_{\mathrm{all}}$ and hence $g = \rankop G \ge 2r + h - d_{\mathrm{all}} - U$.
+
+In the $b$-dimensional crossing image $\operatorname{im} X$ ($b := \rankop X$), the radical of $G$ has dimension $b - g$ and contains both $X(\ker R)$ (of dimension $T - r - k$) and $X(J(\ker Y))$ (since $G(F, J(Q)) = \langle R(F), Y(Q) \rangle = 0$ for $Q \in \ker Y$). By Lemma~\ref{lem:local-star}(a), the map $Q \mapsto X(J(Q)) \bmod X(\ker R)$ on $\ker Y$ factors through $\alpha : \ker Y \twoheadrightarrow D_{\mathrm{all}}$, and its kernel on $D_{\mathrm{all}}$ is precisely $D'$ (those $\alpha(Q)$ for which there exists $F \in W_V$ with $X(F) = X(J(Q))$ and $R(F) = 0$, equivalently replacing $F$ by $F + J(Q)$: $X(F') = 0$ and $R(F') = R(J(Q))$). Hence
+\[
+  b - g \;\ge\; (T - r - k) + (d_{\mathrm{all}} - d').
+\]
+By non-degeneracy of $\operatorname{diag}(\mu_e \mu_f)$ on $\K^w$, we have $w \ge 2b - g$, so
+\[
+  w(D) \;\ge\; 2(b - g) + g
+       \;\ge\; (2T - U) - 2k + (h - d') + (d_{\mathrm{all}} - d')
+       \;\ge\; H(2a+1, 2b+1, 2c+1) - 2k,
+\]
+since $2T - U = H$, $d' \le h$, and $D' \subseteq D_{\mathrm{all}} \implies d' \le d_{\mathrm{all}}$. Finally, if $c \ge 1$ (without loss of generality by symmetry), deleting one vertex from $C$ leaves $K_{2a+1, 2b+1, 2c}$ with the exact same space $V = P_{a,b,c}$ (the deleted parameter $w_{2c+1}$ is a pure transcendental extension), so Condition~I on $K_{2a+1, 2b+1, 2c}$ gives $k = 0$ and $w(D) \ge H(2a+1, 2b+1, 2c+1)$.
+\end{proof}
+
+%=============================================================================
+\section{Odd-Center Spoke Expansion, Base \texorpdfstring{$a = 0$}{a = 0}, and Proof of Theorem~\ref{thm:k3mn}}
+\label{sec:k3mn}
+%=============================================================================
+
+From now on we study Condition~I on $K_{2a+1, 2d, 2h+1}$ ($a \ge 0$, $d \ge 1$, $h \ge 1$), obtained from $K_{2a+1, 2h+1, 2d}$ in Section~\ref{sec:intro} by swapping the second and third parts via the projective coordinate permutation $(X' : Y' : Z') = (X : Z : Y)$. This field automorphism inverts the parameters while preserving algebraic independence, rescales each edge evaluation by a nonzero scalar, and puts:
+\begin{itemize}
+  \item $2a + 1$ \emph{horizontal terminals} $S = \{s_1, \dots, s_{2a+1}\}$ (lines $y = s_i$),
+  \item $2d$ \emph{vertical terminals} $T = \{t_1, \dots, t_{2d}\}$ (lines $x = t_j$),
+  \item $2h + 1$ \emph{radial centers} $Z$ with slopes $w_i := 1 + \epsilon z_i$ ($i = 1, \dots, 2h+1$, lines $y = w_i x$), where $z_1, \dots, z_{2h+1}, \epsilon$ are fresh algebraically independent indeterminates over $\F_2(S, T)$.
+\end{itemize}
+Set $p := a + d + 1$, so there are $|S \cup T| = 2p - 1$ terminals. Edges between $S$ and $T$ are \emph{grid edges} (at $(x, y) = (t, s)$); edges incident to $Z$ are \emph{spokes} (at $(t, (1 + \epsilon z_i)t)$ for vertical spokes and $(s/(1 + \epsilon z_i), s)$ for horizontal spokes). Under the coordinate permutation, the Condition~I space $P$ is
+\[
+  P = \operatorname{span}\bigl\{\, x^r y^s : 0 \le r \le d + h,\; 0 \le s \le a + h,\; h \le r + s \le a + d + h \,\bigr\}.
+\]
+
+\subsection{Triangular Basis Change and Diagonal Descent}
+
+For each $0 \le j \le a + d$, put $l(j) := \max(0, j - d)$ and $B(j) := \min(j, a) - l(j) \in [0, \min(a, d)]$. For each integer $k$ with $0 \le k \le h + B(j)$, define $b := k - h \in [-h, B(j)]$, $b^+ := \max(b, 0)$, $b^- := \max(-b, 0)$, and the rescaled basis element (writing $w := y / x$)
+\begin{equation}\label{eq:basis-change}
+  e_{j, k}(x, y) := x^{h + j} w^{l(j)} (w + 1)^k \epsilon^{-\min(k, h)}.
+\end{equation}
+In homogeneous degree $h + j$, $e_{j, k}$ has $y$-exponents in $[l(j), l(j) + k]$ with leading monomial $x^{h + j - l(j) - k} y^{l(j) + k} \epsilon^{-\min(k, h)}$; this change of basis is strictly triangular over $\F_2(S, T, Z)((\epsilon))$, hence invertible. Dividing spoke evaluations by $x^h$ and multiplying grid evaluations by $\epsilon^h / (x + y)^h$ (nonzero per-edge scalars that preserve all adjacent and crossing zeros) gives the exact evaluations:
+\begin{align}
+  \text{spoke}(e_{j, k}) &= \epsilon^{b^+} r^j (1 + \epsilon z)^{l(j)} z^k, \label{eq:ev-spoke} \\
+  \text{grid}(e_{j, k})  &= \epsilon^{b^-} g_{j, b}(x, y), \qquad g_{j, b}(x, y) := x^{j - l(j) - b} y^{l(j)} (x + y)^b, \label{eq:ev-grid}
+\end{align}
+where the free spoke coordinate $r$ specializes to $r = t$ on vertical spokes ($t \in T$) and $r = s / (1 + \epsilon z)$ on horizontal spokes ($s \in S$).
+
+Let $\lambda_r$ ($r \in S \cup T$) denote the Lagrange weights on all $2p - 1$ terminals, and let $B_t$ ($t \in T$) and $C_s$ ($s \in S$) denote the separate Lagrange weights on $T$ and $S$. For any polynomial $h(r)$ of degree $\le 2p - 3$, the weighted terminal vector $(\lambda_r h(r))_{r \in S \cup T}$ has zero coordinate sum by~\eqref{eq:lagrange}; let $S_i(h)$ denote the spoke chain placing $\lambda_r h(r)$ on the spoke from radial center $i$ to terminal $r$, and let $T_0(h)$ denote a fixed linear right inverse of the boundary operator supported on grid edges (for example, lifting any zero-sum terminal vector along a fixed spanning tree of the complete bipartite grid $K_{2a+1, 2d}$). Then $S_i(h) + T_0(h) \in \Cyc(G; \K)$ for every $i$.
+
+\begin{lemma}[Odd-center diagonal descent]\label{lem:diag-descent}
+Let $M(r, r'; z, Z)$ be a bivariate polynomial in $(z, Z)$ whose coefficients are terminal tables in $(r, r')$ of separate degrees $\le p - 1$ with $(r + r') \mid M$. Fix terminal test polynomials $\alpha(r), \beta(r')$ of degree $\le p - 2$, and define linear functionals on pure tables $f(r) g(r')$ by
+\[
+  A_i(f \otimes g) := R_D\bigl(S_i(f \alpha),\, T_0(g \beta)\bigr),
+  \qquad
+  B_j(f \otimes g) := R_D\bigl(T_0(f \alpha),\, S_j(g \beta)\bigr) + R_D\bigl(T_0(f \alpha),\, T_0(g \beta)\bigr).
+\]
+Suppose $M(z_i, z_i) = 0$ for all $1 \le i \le 2h + 1$, and there exists a scalar polynomial $H(z, Z)$ (for each pair $\alpha, \beta$) such that both $M$ and $H$ have total $(z, Z)$-degree at most $2h$, and
+\begin{equation}\label{eq:MH-rel}
+  H(z_i, Z) = A_i\bigl(M(z_i, Z)\bigr), \qquad H(z, z_j) = B_j\bigl(M(z, z_j)\bigr)
+  \qquad (\forall\, 1 \le i, j \le 2h + 1).
+\end{equation}
+Then $M \equiv 0$ and $H \equiv 0$.
+\end{lemma}
+
+\begin{proof}
+We induct on the common upper bound $D_0 \le 2h$ on the total $(z, Z)$-degrees of $M$ and $H$. For each $i$, evaluating~\eqref{eq:MH-rel} at $(z_i, z_i)$ gives $H(z_i, z_i) = A_i(M(z_i, z_i)) = 0$. Since $\deg M(z, z) \le D_0 \le 2h < 2h + 1$ and $\deg H(z, z) \le D_0 < 2h + 1$, interpolation on the $2h + 1$ nodes $z_1, \dots, z_{2h+1}$ forces $M(z, z) \equiv 0$ and $H(z, z) \equiv 0$. Hence $(z + Z)$ divides both $M$ and $H$: write $M = (z + Z) M_1$ and $H = (z + Z) H_1$, with $(r + r') \mid M_1$ and total $(z, Z)$-degrees $\le D_0 - 1$.
+
+Canceling $(z_i + Z)$ (resp.\ $(z + z_j)$) in~\eqref{eq:MH-rel} shows that $(M_1, H_1)$ again satisfies~\eqref{eq:MH-rel}. At every diagonal node $(z_i, z_i)$, adding the two relations gives $(A_i + B_i)(M_1(z_i, z_i)) = H_1(z_i, z_i) + H_1(z_i, z_i) = 0$ in characteristic~$2$. On the other hand, since $S_i(f \alpha) + T_0(f \alpha)$ and $S_i(g \beta) + T_0(g \beta)$ are cycles, Lemma~\ref{lem:ribbon}(a) gives
+\[
+  (A_i + B_i)(f \otimes g) = R_D\bigl(S_i(f \alpha),\, S_i(g \beta)\bigr).
+\]
+Writing $M_1(z_i, z_i) = (r + r') \widetilde{M}_i(r, r')$ with $\widetilde{M}_i \in \Pbox_{p-2, p-2}$, the pairing $(A_i + B_i)(M_1(z_i, z_i))$ equals $\Bform_{2p-1, L_i}(\widetilde{M}_i, \alpha \otimes \beta)$ where $L_i$ is the transitive local tournament at radial center $i$ (since $D$ is good and adjacent spokes at $i$ never cross). Varying $\alpha, \beta$ over all polynomials of degree $\le p - 2$ spans $\Pbox_{p-2, p-2}$, so Theorem~\ref{thm:trans-detector} forces $\widetilde{M}_i = 0$ and hence $M_1(z_i, z_i) = 0$ for all $i$. By induction, $M_1 \equiv 0$ and $H_1 \equiv 0$, proving $M \equiv 0$ and $H \equiv 0$.
+\end{proof}
+
+\begin{proposition}[Base $a = 0$: Condition~I for $K_{1, 2d, 2h+1}$ and all $K_{1, m, n}$]\label{prop:a0}
+Condition~I holds for $K_{1, 2d, 2h+1}$ for all $d \ge 1$ and $h \ge 0$. Consequently, $\crnum(K_{1, m, n}) = \rcrnum(K_{1, m, n}) = H(1, m, n)$ for all $m, n \ge 1$.
+\end{proposition}
+
+\begin{proof}
+First consider the boundary case $a = h = 0$ ($K_{1, 2d, 1}$, $d \ge 1$). Here the transformed space is $P = \operatorname{span}\{1, x, \dots, x^d\}$ (dimension $d + 1$). At the sole radial vertex, the $2d + 1 > d$ incident spokes have pairwise distinct $x$-coordinates ($t_1, \dots, t_{2d}$ and $s_1 / w_1$), so univariate evaluation on that star is injective on $P$. Consequently, adjacent-pair vanishing on the single radial star already forces any alternating tensor $F \in \bigwedge^2 P$ to vanish.
+
+Now assume $a = 0$, $d \ge 1$, and $h \ge 1$. Every basis index in~\eqref{eq:basis-change} satisfies $0 \le j \le d$, $l(j) = 0$, and $0 \le k \le h$, so $b \le 0$ and $b^+ = 0$ for \emph{every} basis element $e_{j, k}$. Suppose a nonzero obstruction $F \in \bigwedge^2 P$ exists; scale $F$ by a power of $\epsilon$ in the basis~\eqref{eq:basis-change} so its coefficients are regular at $\epsilon = 0$ with nonzero constant reduction $F_0$. By~\eqref{eq:ev-spoke}, every $e_{j, k}$ evaluates on spokes at $\epsilon = 0$ to $r^j z^k$ ($0 \le j \le d = p - 1$, $0 \le k \le h$), which are linearly independent monomials. Thus the order-$0$ spoke-spoke polynomial $M_0(r, r'; z, Z)$ is nonzero and vanishes on all spoke adjacent and crossing samples at unperturbed labels.
+
+For every terminal $r$, $M_0(r, r; z, Z)$ has separate $(z, Z)$-degrees $\le h < 2h + 1$ and vanishes on all $(2h + 1)^2$ pairs $(z_i, z_j)$ by adjacency and alternation, so $M_0(r, r; z, Z) \equiv 0$ at all $2p - 1$ terminals against $\deg_r M_0(r, r; z, Z) \le 2p - 2$, yielding $(r + r') \mid M_0$. Similarly, $M_0(z_i, z_i) \equiv 0$ at each radial center $i$ (since $p - 1 < 2p - 1$). For any tests $\alpha, \beta$ of degree $\le p - 2$, $(A_i + B_j)(M_0(z_i, z_j)) = R_D(S_i, S_j) = 0$ by spoke adjacency and crossing zeros. Interpolating $H(z, Z)$ of separate degrees $\le h$ on $h + 1 \le 2h + 1$ nodes via $H(z_i, Z) = A_i(M_0(z_i, Z))$ yields $H(z, z_j) = B_j(M_0(z, z_j))$ for all $j$ (agreeing at those $h + 1$ nodes) and hence $H(z_i, Z) = A_i(M_0(z_i, Z))$ for all $i$. Both $M_0$ and $H$ have total $(z, Z)$-degree $\le 2h$, so Lemma~\ref{lem:diag-descent} forces $M_0 \equiv 0$, contradicting $F_0 \ne 0$.
+
+Now Theorem~\ref{thm:reduction} proves $\crnum(K_{1, m, n}) \ge H(1, m, n)$ for all $m, n \ge 1$: when $m, n$ have opposite parities, apply Theorem~\ref{thm:reduction}(a) directly; when both are even, apply Theorem~\ref{thm:reduction}(b) (both deletions give opposite parities); when both are odd and $\max(m, n) \ge 3$, apply Theorem~\ref{thm:reduction}(c) (deleting one vertex from a part $\ge 3$ gives $K_{1, 2d, 2h+1}$); and $K_{1,1,1}$ has $H(1,1,1) = 0$. Matching~\cite{Har71,GHLPRY17} gives equality.
+\end{proof}
+
+\subsection{First-Order Spoke Exclusion for \texorpdfstring{$K_{3, 2d, 2h+1}$}{K(3, 2d, 2h+1)} and Proof of Theorem~\ref{thm:k3mn}}
+
+\begin{theorem}[Condition~I for $K_{3, 2d, 2h+1}$, all $d \ge 1, h \ge 1$]\label{thm:first-spokes}
+Condition~I holds for $K_{3, 2d, 2h+1}$ for every $d \ge 1$ and every $h \ge 1$.
+\end{theorem}
+
+\begin{proof}
+Here $a = 1$ ($|S| = 3$, $|T| = 2d \ge 2$, $p = d + 2$, $|S \cup T| = 2d + 3 = 2p - 1$). Suppose a nonzero Condition~I obstruction $F \in \bigwedge^2 P$ exists, and normalize $F = F_0 + \epsilon F_1 + O(\epsilon^2)$ in the basis~\eqref{eq:basis-change} so that $F_0 \ne 0$. Partition the basis indices into $I_< := \{k < h\}$, $I_= := \{k = h\}$, and $I_> := \{k > h\}$. At $a = 1$, $I_>$ consists exclusively of $k = h + 1$ with $1 \le j \le d$ and $l(j) = 0$, whose exact evaluations~\eqref{eq:ev-spoke}--\eqref{eq:ev-grid} are $\epsilon r^j z^{h+1}$ on spokes and $(x + y) x^{j-1}$ on the grid.
+
+\medskip\noindent\textit{Step 1 (Order-$0$ vanishing and mixed block $N$).}
+The order-$0$ spoke-spoke polynomial $M_0(r, r'; z, Z)$ comes solely from $(I_< \cup I_=)^2$, has separate $(z, Z)$-degrees $\le h$ and terminal degrees $\le p - 1$, and vanishes identically by the exact proof of Proposition~\ref{prop:a0} (using Lemma~\ref{lem:diag-descent}). By linear independence of $r^j z^k$ on $I_< \cup I_=$, all $(I_< \cup I_=)^2$ entries of $F_0$ vanish.
+
+The order-$0$ grid-grid polynomial $K_0(x, y; X, Y)$ comes solely from $(I_= \cup I_>)^2$ and has caps $(d, 1)$ per slot. Its simultaneous trace $K_0(r, r; r', r') = [z^h Z^h] M_0 = 0$. At each of the $3$ horizontal labels $s \in S$, $K_0(x, s; X, s)$ vanishes on all $(2d)^2$ pairs $(t, t') \in T \times T$ by horizontal adjacency and alternation; since $d < 2d$ (valid even at $d = 1$: $1 < 2$), $K_0(x, s; X, s) \equiv 0$. Since $\deg_y K_0(x, y; X, y) \le 2 < 3$, we get $(y + Y) \mid K_0$, so $K_0(x, y; X, Y) = (y + Y) J_0(x, X)$. Zero trace gives $(r + r') J_0(r, r') = 0$, forcing $K_0 \equiv 0$. By linear independence of the grid evaluations $x^{j-l} y^l$ ($k = h$) and $(x + y) x^{j-1}$ ($k = h + 1$), all $(I_= \cup I_>)^2$ entries of $F_0$ vanish.
+
+Hence $F_0 \ne 0$ is supported strictly on $(I_< \times I_>) \cup (I_> \times I_<)$. Its spoke-grid block takes the form $N(r, z; x, y) = (x + y) G(r, z; x)$, where $G \not\equiv 0$ is independent of $y$, has degrees $\le (d + 1, h - 1, d - 1)$ in $(r, z, x)$, and vanishes on all mixed adjacent and crossing pairs (since $t + s \ne 0$).
+
+\medskip\noindent\textit{Step 2 (Order-$1$ spoke polynomial $M$ and interpolant $H$).}
+Let $M(r, r'; z, Z)$ be the $\epsilon^1$-coefficient of the free spoke-spoke evaluation of $F$. Because $M_0 \equiv 0$ identically as a \emph{free} polynomial in $(r, r', z, Z)$, expanding the moving horizontal coordinate $r = s/(1 + \epsilon z) = s + \epsilon s z + O(\epsilon^2)$ produces no order-$1$ derivative from $M_0$. Likewise, every term of $F_0$ already carries $\epsilon^1$ in its $I_>$ spoke slot, so $(1 + \epsilon z)^l$ in its $I_<$ slot contributes only at $O(\epsilon^2)$. Thus $M$ vanishes on all spoke adjacent and crossing samples at unperturbed labels. Moreover, $F_1$ contributes separate $(z, Z)$-degrees $\le h$ (total degree $\le 2h$), while $F_0$ contributes $r' G(r, z; r') Z^{h+1} + r G(r', Z; r) z^{h+1}$ (total degree $\le (h - 1) + (h + 1) = 2h$). Hence $M$ has separate $(z, Z)$-degrees $\le h + 1$, total $(z, Z)$-degree $\le 2h$, and extreme coefficients
+\[
+  [Z^{h+1}] M(r, r'; z, Z) = r' G(r, z; r'),
+  \qquad
+  [z^{h+1}] M(r, r'; z, Z) = r G(r', Z; r).
+\]
+Because $h + 1 < 2h + 1$ and $h + 2 \le 2h + 1$ for every $h \ge 1$ (tight at $h = 1$: $3 = 3$), interpolation yields $(r + r') \mid M$, $M(z_i, z_i) \equiv 0$, and for every pair of terminal tests $\alpha, \beta$ of degree $\le p - 2 = d$, a unique scalar polynomial $H(z, Z)$ of separate degrees $\le h + 1$ satisfying~\eqref{eq:MH-rel} for all $1 \le i, j \le 2h + 1$.
+
+\medskip\noindent\textit{Step 3 (Bounding both extreme coefficients of $H$ via grid chains).}
+Put $N'(r, z; x, y) := x G(r, z; x)$, of grid caps $(d, 1)$ (in fact $(d, 0)$) and $z$-degree $\le h - 1$; it retains all mixed zeros and has grid trace $r' G(r, z; r') = [Z^{h+1}] M$. Since $\deg \beta \le d$, choose a grid polynomial $q(x, y)$ of caps $(d - 1, 1)$ with trace $q(r, r) = \beta(r)$ (explicitly, $q(x, y) := \sum_{m=0}^{d-1} \beta_m x^m + \beta_d x^{d-1} y$, valid for all $d \ge 1$). For any grid polynomial $g(x, y)$ of caps $(d, 1)$, define the grid chain
+\[
+  L(g, q)_{(t, s)} := B_t C_s \frac{g(t, s)\, q(t, s)}{t + s} \qquad (t \in T,\; s \in S).
+\]
+Because $P(x, y) := g(x, y) q(x, y)$ has degrees $\le (2d - 1, 2) = (|T| - 1, |S| - 1)$, Lagrange interpolation on $S$ evaluates the boundary at $t \in T$ to $B_t \sum_{s \in S} C_s \frac{P(t, s)}{t + s} = B_t \frac{P(t, t)}{\prod_{s \in S}(t + s)} = \lambda_t g(t, t) \beta(t)$, and symmetrically at $s \in S$ to $\lambda_s g(s, s) \beta(s)$. Hence $T_0(g_{\mathrm{tr}} \beta) + L(g, q) \in \Cyc(G; \K)$, where $g_{\mathrm{tr}}(r) := g(r, r)$.
+
+Expanding $N'(z_i) = \sum f \otimes g$, mixed adjacency and crossing zeros give $\sum R_D(S_i(f \alpha), L(g, q)) = 0$. Therefore, using Lemma~\ref{lem:ribbon}(a) on the cycle $S_i(f \alpha) + T_0(f \alpha)$ paired with the cycle $T_0(g_{\mathrm{tr}} \beta) + L(g, q)$,
+\begin{align*}
+  [Z^{h+1}] H(z_i, Z)
+  &= \sum R_D\bigl(S_i(f \alpha),\, T_0(g_{\mathrm{tr}} \beta)\bigr)
+   = \sum R_D\bigl(S_i(f \alpha),\, T_0(g_{\mathrm{tr}} \beta) + L(g, q)\bigr) \\
+  &= \sum R_D\bigl(T_0(f \alpha),\, T_0(g_{\mathrm{tr}} \beta) + L(g, q)\bigr).
+\end{align*}
+The final expression is a fixed linear functional (independent of $i$) applied to $N'(z_i)$, which has $z$-degree $\le h - 1$. Interpolating on the $2h + 1$ nodes $z_i$ yields $\deg_z([Z^{h+1}] H) \le h - 1$.
+
+For the reverse extreme coefficient, pick $q'(x, y)$ of caps $(d - 1, 1)$ with trace $\alpha(r)$, and write the transpose $N'^t(z_j) = \sum g \otimes f$. By reverse mixed zeros, $\sum R_D(L(g, q'), S_j(f \beta)) = 0$. Adding this zero sum and applying Lemma~\ref{lem:ribbon}(a) to the cycle $T_0(g_{\mathrm{tr}} \alpha) + L(g, q')$ against $S_j(f \beta) + T_0(f \beta)$ cancels $R_D(T_0, T_0)$ in characteristic~$2$ (without assuming symmetry of $R_D$):
+\begin{align*}
+  [z^{h+1}] H(z, z_j)
+  &= \sum \Bigl(R_D\bigl(T_0(g_{\mathrm{tr}} \alpha),\, S_j(f \beta)\bigr) + R_D\bigl(T_0(g_{\mathrm{tr}} \alpha),\, T_0(f \beta)\bigr)\Bigr) \\
+  &= \sum R_D\bigl(T_0(g_{\mathrm{tr}} \alpha) + L(g, q'),\, S_j(f \beta)\bigr) + \sum R_D\bigl(T_0(g_{\mathrm{tr}} \alpha),\, T_0(f \beta)\bigr) \\
+  &= \sum R_D\bigl(T_0(g_{\mathrm{tr}} \alpha) + L(g, q'),\, T_0(f \beta)\bigr) + \sum R_D\bigl(T_0(g_{\mathrm{tr}} \alpha),\, T_0(f \beta)\bigr) \\
+  &= \sum R_D\bigl(L(g, q'),\, T_0(f \beta)\bigr).
+\end{align*}
+This is again independent of $j$ and has $Z$-degree $\le h - 1$, so $\deg_Z([z^{h+1}] H) \le h - 1$.
+
+\medskip\noindent\textit{Step 4 (Descent and contradiction).}
+Together, $\deg_z([Z^{h+1}] H) \le h - 1$ and $\deg_Z([z^{h+1}] H) \le h - 1$ eliminate the monomials $z^{h+1} Z^{h+1}, z^h Z^{h+1}, z^{h+1} Z^h$, so $H$ has total $(z, Z)$-degree $\le 2h$. Lemma~\ref{lem:diag-descent} forces $M \equiv 0$, hence $r' G(r, z; r') \equiv 0$. Since $G$ is independent of $y$, this forces $G \equiv 0$, contradicting $F_0 \ne 0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:k3mn}]
+The $K_{1, m, n}$ equality was proved in Proposition~\ref{prop:a0}. For $K_{3, m, n}$ ($m, n \ge 1$): if $\min(m, n) = 1$, apply Proposition~\ref{prop:a0}; if $\min(m, n) = 2$, apply Appendix~\ref{app:k2mn} (or Asano~\cite{Asa86}). Now assume $m, n \ge 3$. If $m$ and $n$ have opposite parities, Theorem~\ref{thm:reduction}(a) and Theorem~\ref{thm:first-spokes} apply directly. If both $m$ and $n$ are even ($m, n \ge 4$), Theorem~\ref{thm:reduction}(b) reduces to Condition~I for $K_{3, m-1, n}$ and $K_{3, m, n-1}$, both opposite-parity with parts $\ge 3$ and hence settled by Theorem~\ref{thm:first-spokes}. If both $m$ and $n$ are odd ($m, n \ge 3$), Theorem~\ref{thm:reduction}(c) deletes one vertex from $m = 2d + 1 \ge 3$ ($d \ge 1$) and reduces to Condition~I for $K_{3, 2d, n}$, which is settled by Theorem~\ref{thm:first-spokes} (including $m = n = 3 \to K_{3, 2, 3}$ at $d = 1, h = 1$). Matching the straight-line upper bound~\cite{Har71,GHLPRY17} completes the proof.
+\end{proof}
+
+%=============================================================================
+\section{General Odd-Center Machinery: Strict Order Inequality, Coupled Grid Equations, and Pole-Free Exclusion}
+\label{sec:general-machinery}
+%=============================================================================
+
+We now establish three universal propositions for any putative Condition~I obstruction $F \ne 0$ on $K_{2a+1, 2d, 2h+1}$ ($a, d, h \ge 1$) in the rescaled basis~\eqref{eq:basis-change}--\eqref{eq:ev-grid}.
+For each nonzero coefficient $c_{(j,b),(j',b')}(\epsilon)$ of $F$ over $\F_2(S, T, Z)((\epsilon))$ with $\epsilon$-valuation $\tau := \val_\epsilon(c_{(j,b),(j',b')})$, define
+\[
+  m := \min\bigl(\tau + b^+ + (b')^+\bigr),
+  \qquad
+  n := \min\bigl(\tau + b^- + (b')^-\bigr),
+\]
+taken over all nonzero ordered pairs of indices. On free spokes, the leading terms $r^j z^k (r')^{j'} Z^{k'}$ are distinct monomials, so $m$ is the exact minimal $\epsilon$-order of the free spoke-spoke series. On the free grid, in each homogeneous degree $j$ dividing $g_{j, b}(x, y)$ by $x^j$ gives $w^{l(j)}(1 + w)^b$ ($w = y/x$), which have distinct vanishing orders at $w = 1$ for distinct $b$, so the grid basis functions $g_{j, b}$ (and hence their tensor products) are linearly independent, making $n$ the exact minimal $\epsilon$-order of the free grid-grid series.
+
+\begin{proposition}[Strict order inequality $m > n$]\label{prop:two-orders}
+For every $a, d, h \ge 1$ and every nonzero Condition~I obstruction $F$ on $K_{2a+1, 2d, 2h+1}$, we have $m > n$. Setting $g := m - n \ge 1$, every term of the leading free grid tensor $U(x, y; X, Y)$ at order $\epsilon^n$ satisfies $b + b' \ge g$, and its maximal pole order $L := \max(0, \max(-b))$ satisfies $L \le \min(h, \min(a, d) - g)$ whenever $L > 0$ (in particular, $L < \min(a, d)$).
+\end{proposition}
+
+\begin{proof}
+Suppose for contradiction that $m \le n$, and let $M(r, r'; z, Z)$ be the leading free spoke-spoke coefficient at order $\epsilon^m$. For every term achieving $\tau + b^+ + (b')^+ = m$, we have
+\[
+  b + b' = \bigl(b^+ + (b')^+\bigr) - \bigl(b^- + (b')^-\bigr) \le (m - \tau) - (n - \tau) = m - n \le 0,
+\]
+so $k + k' = 2h + b + b' \le 2h$, whence $M$ has total $(z, Z)$-degree $\le 2h$ and separate $(z, Z)$-degrees $\le 2h < 2h + 1$. Because all earlier free spoke orders vanish identically, moving horizontal coordinates do not affect order $\epsilon^m$, so $M$ vanishes on all unperturbed spoke adjacent and crossing samples. Interpolation gives $(r + r') \mid M$, $M(z_i, z_i) \equiv 0$, and for every pair of terminal tests $\alpha, \beta$ of degree $\le p - 2 = a + d - 1$, a unique scalar polynomial $H(z, Z)$ of separate degrees $\le 2h$ satisfying~\eqref{eq:MH-rel} on all $2h + 1$ nodes $z_i$.
+
+To prove that $H$ has total $(z, Z)$-degree $\le 2h$, fix any $1 \le e \le h$, and truncate the free mixed (spoke, grid) series of $F$ to those terms whose starting order $\lambda := \tau + b^+ + (b')^-$ satisfies $\lambda \le m - e$. Every such term obeys
+\begin{equation}\label{eq:two-order-ineq}
+  \lambda = (\tau + b^+ + (b')^+) - b' \ge m - b',
+  \qquad
+  \lambda = (\tau + b^- + (b')^-) + b \ge n + b.
+\end{equation}
+Hence $b' \ge m - \lambda \ge e$, so multiplying the grid slot by $x^e / (x + y)^e$ replaces $g_{j', b'}$ by the \emph{polynomial} $g_{j', b' - e}$ of caps $(d, a)$. Its grid trace $x = y = R$ vanishes unless $b' = e$, which forces $\lambda = m - e$ (and trace $R^{j'}$). Thus all grid traces at orders $< m - e$ vanish identically, and the grid trace at order $m - e$ equals $[Z^{h+e}] M$ (using $r'$-exponents from $b' = e$).
+
+Because all excluded terms of $F$ start at mixed order $\ge m - e + 1$, the truncated mixed series (multiplied by $x^e / (x + y)^e$) satisfies all mixed adjacent and crossing zeros modulo $\epsilon^{m - e + 1}$. On the spoke side, weight each term by the moving terminal barycentric weights $\tilde{\lambda}_r(\epsilon z)$ on $T \cup \{s / (1 + \epsilon z) : s \in S\}$ and moving test values $\alpha(r(\epsilon z))$; every moving factor lies in $\F_2(S, T)[[\epsilon z]]$, so each extra power of $\epsilon$ increases the $z$-degree by at most $1$, and every weighted terminal vector sums to zero identically as a Laurent series. On the grid side, pick $q(x, y)$ of caps $(d - 1, a)$ with trace $\beta(r)$ (possible since $\deg \beta \le a + d - 1$) and form the unmoved grid chain $L(g, q)_{(t,s)} := B_t C_s g(t, s) q(t, s) / (t + s)$ (which has boundary $\lambda_r g(r, r) \beta(r)$ since product degrees are $\le (2d - 1, 2a)$). Writing $v$ for the weighted moving spoke vector and $w := \partial L$, mixed zeros and Lemma~\ref{lem:ribbon}(a) yield, modulo $\epsilon^{m - e + 1}$,
+\[
+  \sum R_D\bigl(S_i(v),\, T_0(w)\bigr) = \sum R_D\bigl(T_0(v),\, T_0(w) + L\bigr).
+\]
+At order $\epsilon^{m - e}$, on the left-hand side only the leading trace at order $m - e$ is nonzero, so only the unmoved $\epsilon^0$-part of $v$ multiplies it, producing $[Z^{h+e}] H(z_i, Z)$. On the right-hand side, each term starting at order $\lambda$ adds $m - e - \lambda$ to its $z$-degree $k = h + b$, yielding total $z$-degree at most
+\[
+  k + (m - e - \lambda) \le (h + b) + m - e - (n + b) = h - e + (m - n) \le h - e.
+\]
+Interpolating on the $2h + 1$ nodes $z_i$ gives $\deg_z([Z^{h+e}] H) \le h - e$. The reverse-order calculation (adding the zero sum $R_D(L, S_j(v))$ and canceling $R_D(T_0, T_0)$ exactly as in Theorem~\ref{thm:first-spokes} Step~3) gives $\deg_Z([z^{h+e}] H) \le h - e$ for all $1 \le e \le h$. Thus $H$ has total $(z, Z)$-degree $\le 2h$, and Lemma~\ref{lem:diag-descent} forces $M \equiv 0$, contradicting the definition of $m$.
+
+Hence $g := m - n \ge 1$. For any term achieving grid order $\tau + b^- + (b')^- = n$, we have $b + b' = (\tau + b^+ + (b')^+) - (\tau + b^- + (b')^-) \ge m - n = g$. Since $b' \le B(j') \le \min(a, d)$, any negative $b = -L$ satisfies $-L + \min(a, d) \ge b + b' \ge g$, so $L \le \min(a, d) - g$, while $k = h - L \ge 0$ gives $L \le h$.
+\end{proof}
+
+Next we extract coupled cycle equations directly on the leading grid tensor $U$ at order $\epsilon^n$. Writing $c := k - h$, $c' := k' - h$, and $U = \sum u_{(j,c),(j',c')}\, g_{j, c}(x, y)\, g_{j', c'}(X, Y)$ (with $c, c' \ge -L$ and $c + c' \ge g \ge 1$), define for each $0 \le b \le L$ the partial sum $U_b$ retaining only terms with $c \le -b$, and define the highest-pole polynomial
+\begin{equation}\label{eq:DL-def}
+  D_L(r; X, Y) := \sum_{c = -L} u_{(j, -L),(j', c')}\, r^j\, \frac{g_{j', c'}(X, Y)}{(X + Y)^{L + 1}}.
+\end{equation}
+At $L = 0$, $D_0(r; X, Y) = U(r, r; X, Y) / (X + Y)$ (which may be zero if $U$ has no $c = 0$ terms). At $L > 0$, $D_L(r; X, Y)$ is the coefficient of $(x + y)^{-L}$ at fixed $x = r$ divided by $r^L (X + Y)^{L + 1}$, so $D_L \not\equiv 0$ by linear independence of the grid basis; its degree caps in $(r, X, Y)$ are $(a + d,\, d - 1 - L,\, a - 1 - L)$ (because $c' \ge g + L \ge L + 1$ makes $g_{j', c'}/(X + Y)^{L+1}$ polynomial of caps $(d - 1 - L, a - 1 - L)$).
+
+\begin{proposition}[Coupled grid-cycle identities]\label{prop:coupled-orders}
+Under the hypotheses of Proposition~\ref{prop:two-orders}:
+\begin{enumerate}
+  \item[\textup{(a)}] \emph{(Highest-pole incidence and all-terminal cycle equations)} $D_L(r; X, Y)$ satisfies horizontal incidence $D_L(s; t, s) = 0$ ($\forall s \in S, t \in T$), vertical incidence $D_L(t; t, s) = 0$ ($\forall t \in T, s \in S$), and for every $\alpha(r)$ of degree $\le a + d - 1$ and every $Q(X, Y)$ of caps $(d - 1 + L, a + L)$,
+  \[
+    R_D\Bigl(T_0\bigl(\alpha(r)\, D_L(r; \cdot, \cdot)\bigr),\; B_X C_Y Q(X, Y)\Bigr) = 0,
+  \]
+  meaning the bilinear pairing of the tree lift $T_0$ (applied to the zero-sum terminal vector $\lambda_r \alpha(r) D_L(r; X, Y)$ in slot~$1$) with the grid cycle $B_X C_Y Q(X, Y)$ in slot~$2$ vanishes identically.
+  \item[\textup{(b)}] \emph{(Grid-only identity for every $0 \le b \le L$)} For every $0 \le b \le L$, every polynomial $q(x, y)$ of caps $(d - 1, a)$, and every polynomial $Q(X, Y)$ of caps $(d - 1 + b, a + b)$, multiplying the two slots of the truncated tensor $U_b$ by
+  \[
+    B_x C_y\, q(x, y)\, \frac{(x + y)^{b - 1}}{x^b}
+    \qquad\text{and}\qquad
+    B_X C_Y\, \frac{Q(X, Y)}{(X + Y)^{b + 1}},
+  \]
+  respectively, produces a grid-grid tensor whose ordered pairing under $R_D$ vanishes identically. Moreover, the second slot is a cycle, so replacing the first grid chain by any fixed tree lift $T_0$ of its boundary preserves vanishing.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(a), truncate the mixed (spoke, grid) series of $F$ to terms with starting order $\lambda \le n - L$, and divide the grid slot by $(X + Y)^{L + 1}$. By~\eqref{eq:two-order-ineq}, every contributing term has $c \le \lambda - n \le -L$ and $c' \ge m - \lambda \ge (n + 1) - (n - L) = L + 1$, so the divided grid slot is a polynomial of caps $(d - 1 - L, a - 1 - L)$ for every contributing term. Weight the spoke slot by $\tilde{\lambda}_r(\epsilon z) \alpha(r(\epsilon z))$ ($\deg \alpha \le a + d - 1$, so $\deg(r^j \alpha(r)) \le (a + d) + (a + d - 1) = 2p - 3$, making the weighted moving terminal sum vanish identically), and weight the grid slot by $B_X C_Y Q(X, Y)$ (product caps $\le (2d - 2, 2a - 1)$, hence a grid cycle). Mixed adjacent and crossing zeros kill $R_D(S_i, \text{grid})$, so Lemma~\ref{lem:ribbon}(a) gives $R_D(T_0, \text{grid}) = 0$ at every radial node $z_i$. At order $\epsilon^{n - L}$, each contributing term has $z$-degree at most $(h + c) + (n - L - \lambda) \le h - L$ (since $\lambda \ge n + c$). Interpolating on the $2h + 1$ nodes $z_i$ forces the $z$-polynomial to vanish identically, and reaching the top power $z^{h - L}$ requires $\lambda = n + c$ (so the term lies in $U$, forcing $c \ge -L$ and hence $c = -L$ and $\lambda = n - L$, with unmoved weights). Extracting $[z^{h - L}]$ yields the all-terminal cycle equation, and extracting $[z^{h - L}]$ directly from mixed adjacency gives both incidence equations.
+
+For~(b), fix $0 \le b \le L$ and perform the same order-$\epsilon^{n - b}$ extraction with $w := 1 + \epsilon z$ and the moving terminal test $w^{-(2a + 1)} q(r, w r)$ (of $r$-degree $\le d - 1 + a = a + d - 1$). Reaching $z^{h - b}$ at order $\epsilon^{n - b}$ again requires $\lambda = n + c$ (hence terms of $U$ with $c \le -b$, i.e., $U_b$), and each term with index $(j, c)$ contributes the coefficient of $(w + 1)^{-b - c}$ in the moving terminal boundary vector $\tilde{\lambda}_r(w) r^j w^{l(j)} w^{-(2a + 1)} q(r, w r)$. Compare this with the boundary of the grid chain
+\[
+  \mathcal{C}_j(w)_{(t, s)} := B_t C_s \frac{g_{j, 0}(t, s)\, q(t, s)}{w t + s} \qquad (g_{j, 0}(t, s) = t^{j - l(j)} s^{l(j)}).
+\]
+Since $\deg_s(g_{j, 0}(t, s) q(t, s)) \le l(j) + a \le 2a = |S| - 1$ and $\deg_t(g_{j, 0}(t, s) q(t, s)) \le (j - l(j)) + (d - 1) \le 2d - 1 = |T| - 1$, partial-fraction Lagrange interpolation computes the boundary of $\mathcal{C}_j(w)$ at $t \in T$ as
+\[
+  (\partial \mathcal{C}_j(w))_t = B_t \frac{g_{j, 0}(t, w t)\, q(t, w t)}{\prod_{s \in S}(w t + s)} = \tilde{\lambda}_t(w)\, t^j w^{l(j)} w^{-(2a + 1)} q(t, w t)
+\]
+(since $\prod_{s \in S}(t + s/w) = w^{-(2a + 1)} \prod_{s \in S}(w t + s)$), and at $s \in S$ as
+\[
+  (\partial \mathcal{C}_j(w))_s = C_s \frac{g_{j, 0}(s/w, s)\, q(s/w, s)}{w \prod_{t \in T}(s/w + t)} = \tilde{\lambda}_{s/w}(w)\, (s/w)^j w^{l(j)} w^{-(2a + 1)} q(s/w, s)
+\]
+(since $\prod_{s' \ne s}(s/w + s'/w) = w^{-2a} C_s^{-1}$, combining with the $w^{-1}$ factor to give $w^{-(2a + 1)}$). Thus $\mathcal{C}_j(w)$ has the \emph{exact} moving terminal boundary. Expanding $(w t + s)^{-1} = ((t + s) + (w + 1) t)^{-1} = \sum_{m \ge 0} (w + 1)^m t^m / (t + s)^{m + 1}$ at $m = -b - c \ge 0$ gives
+\[
+  \bigl[(w + 1)^{-b - c}\bigr] \mathcal{C}_j(w)_{(t, s)}
+  = B_t C_s q(t, s) \frac{t^{j - l(j) - b - c} s^{l(j)}}{(t + s)^{-b - c + 1}}
+  = B_t C_s q(t, s) \frac{(t + s)^{b - 1}}{t^b}\, g_{j, c}(t, s).
+\]
+Since the second slot is a grid cycle, replacing the tree lift $T_0$ of this exact boundary by the grid chain itself leaves the $R_D$-pairing unchanged by Lemma~\ref{lem:ribbon}(a) (the difference is a cycle), proving~(b).
+\end{proof}
+
+\begin{proposition}[Exclusion of the pole-free case $L = 0$]\label{prop:no-pole}
+For every $a \ge 2$, $d \ge 2$, and $h \ge 1$, the leading grid tensor $U$ of any Condition~I obstruction on $K_{2a+1, 2d, 2h+1}$ has a genuine pole: $L \ge 1$.
+\end{proposition}
+
+\begin{proof}
+Suppose for contradiction that $L = 0$. Then $U(x, y; X, Y)$ is a nonzero alternating polynomial of caps $(d, a)$ per slot with zero simultaneous trace $U(r, r; R, R) \equiv 0$, and $D(r; X, Y) := U(r, r; X, Y) / (X + Y)$ satisfies Proposition~\ref{prop:coupled-orders}(a) with test caps $(a + d - 1, d - 1, a)$.
+
+Substitute $t_i = 1 / (\delta u_i)$ ($i = 1, \dots, 2d$) with fresh independent $u_1, \dots, u_{2d}, \delta$ (a field embedding). Scale $U$ and $D$ by a common scalar in $\F_2(S, u_1, \dots, u_{2d}, Z)((\delta))$ so that
+\[
+  V_\delta(u, y; v, Y) := u^d v^d\, U\!\left(\frac{1}{\delta u}, y;\, \frac{1}{\delta v}, Y\right)
+\]
+is regular at $\delta = 0$ with nonzero reduction $V(u, y; v, Y)$. We claim that $V$ has total $(u, v)$-degree at most $2d - 1$: the coefficient of $u^d v^d y^j Y^k$ in $V$ is the $\delta^0$-reduction of the coefficient of $x^0 X^0 y^j Y^k$ in $U$; in the simultaneous trace identity $U(r, r; R, R) = 0$ at $r^j R^k$, every other contributing monomial of $U$ has strictly positive $(x, X)$-degree, so its coefficient carries a negative power of $\delta$ in $V_\delta$ and is therefore divisible by $\delta$, forcing the $u^d v^d$-coefficient of $V$ to vanish.
+
+Grid adjacency and crossing zeros persist in $V$. At each $s \in S$, $V(u, s; v, s)$ has caps $(d, d)$ on $2d$ nodes ($d < 2d$), hence vanishes identically; since $\deg_y V(u, y; v, y) \le 2a < 2a + 1$, $(y + Y) \mid V$. At each $u_i$, $V(u_i, y; u_i, Y)$ has caps $(a, a)$ on $2a + 1$ nodes ($a < 2a + 1$), hence vanishes identically; since $\deg_u V(u, y; u, Y) \le 2d - 1 < 2d$, $(u + v) \mid V$. Thus
+\[
+  V(u, y; v, Y) = (u + v)(y + Y)\, J(u, y; v, Y),
+\]
+where $J \not\equiv 0$ is symmetric of caps $(d - 1, a - 1)$ per slot and total $(u, v)$-degree $\le 2d - 2$. Put $H(y; v, Y) := [u^{d-1}] J(u, y; v, Y)$ (so $\deg_v H \le d - 1$).
+
+Write $b_i$ for the Lagrange weights on $u_1, \dots, u_{2d}$, $W := \prod_{i=1}^{2d} u_i$, and for any two columns $k, i$ put $C_{ki}(f(s, Y)) := \sum_{s, Y \in S} C_s C_Y f(s, Y) R_D((t_k, s), (t_i, Y))$. Fix any base column $k$ and choose the tree lift $T_0$ containing the full star of column $k$. In Proposition~\ref{prop:coupled-orders}(a), take tests $\alpha(r)$ ($\deg \alpha \le a - 1$), $1$ (column test, deg $0$), and $\gamma(Y)$ ($\deg \gamma \le a - 1$). Under $t_i = 1 / (\delta u_i)$, exact computation gives $B_{t_i} = \delta^{2d - 1} W b_i u_i^{2d - 2}$, $\lambda_s = \delta^{2d} W C_s(1 + O(\delta))$, $\lambda_{t_j} = O(\delta^{2a + 2d})$, and
+\[
+  D(s; t_i, Y) = \delta\, u_i^{1 - d} (\delta s)^d\, \frac{V_\delta(1 / (\delta s), s; u_i, Y)}{1 + \delta u_i Y},
+\]
+whose $\delta^1$-coefficient is $u_i^{1 - d} [u^d] V(u, s; u_i, Y) = u_i^{1 - d} (s + Y) H(s; u_i, Y)$. Meanwhile, $D(t_j; t_i, Y)$ has $\delta$-order at least $1 - a$ (from $\deg_r D \le a + d$ and regularity of $V_\delta$), so vertical boundary terms $\lambda_{t_j} \alpha(t_j) D(t_j; t_i, Y)$ start at order $\ge (2a + 2d) - (a - 1) + (1 - a) = 2d + 2$, whereas horizontal boundary terms start at order $2d + 1$. Stripping the common factors $\delta^{2d - 1} W$ and $\delta^{2d + 1} W$, the surviving $\delta^0$ boundary is supported solely on $S$ (with zero sum), lifts via the star at $k$, and gives (using $u_i^{2d - 2} u_i^{1 - d} = u_i^{d - 1}$)
+\begin{equation}\label{eq:no-pole-H}
+  \sum_{i=1}^{2d} b_i u_i^{d - 1}\, C_{ki}\bigl((s + Y) H(s; u_i, Y) \alpha(s) \gamma(Y)\bigr) = 0.
+\end{equation}
+
+For fixed $\alpha, \gamma$ of degree $\le a - 1$, define $M_{ij}(B) := C_{ij}((s + Y) B(s, Y) \alpha(s) \gamma(Y))$ on tables $B \in \Pbox_{a-1, a-1}$. Because the sum of any two column stars weighted by $C_s$ on a degree-$\le 2a - 1$ polynomial is a cycle, Lemma~\ref{lem:ribbon}(a) gives the four-term identity $M_{ij} + M_{ik} + M_{kj} + M_{kk} = 0$, i.e., $M_{ij} = A_i + B_j$ with $A_i := M_{ik}$ and $B_j := M_{kj} + M_{kk}$ independent of the column labels $u_1, \dots, u_{2d}$. For $i \ne j$, $M_{ij}(J(u_i, s; u_j, Y)) = 0$ by grid crossing zeros and $(s + Y)$. Put $E_i := b_i M_{ii}(J(u_i, s; u_i, Y))$. For any two columns $i_1 \ne i_2$, partition the remaining $2d - 2$ columns into two sets of size $d - 1$ with vanishing polynomials $p_1(u), p_2(u)$ of degree $d - 1$; weighting $(s + Y) J(u, s; v, Y) p_1(u) p_2(v) \alpha(s) \gamma(Y)$ by $b_i b_j C_s C_Y$ gives a cycle tensor (column degrees $\le 2d - 2$, horizontal degrees $\le 2a - 1$), whose $R_D$-pairing vanishes by Lemma~\ref{lem:ribbon}(a) and retains only $i = j \in \{i_1, i_2\}$, giving $(E_{i_1} + E_{i_2})/(u_{i_1} + u_{i_2}) = 0$. Thus all $E_i$ equal a single scalar $E$.
+
+Now evaluate the algebraic sum $\Sigma := \sum_{i, j=1}^{2d} b_i b_j u_i^d u_j^{d-1} M_{ij}(J(u_i, s; u_j, Y))$. On the one hand, only $i = j$ survives, giving $\Sigma = E \sum_{i=1}^{2d} b_i u_i^{2d - 1} = E$. On the other hand, substituting $M_{ij} = A_i + B_j$:
+\begin{itemize}
+  \item the $A_i$-part sums over $j$ against $b_j u_j^{d-1} J(u_i, s; u_j, Y)$ of $v$-degree $\le 2d - 2$, which vanishes by~\eqref{eq:lagrange};
+  \item in the $B_j$-part, summing over $i$ against $b_i u_i^d J(u_i, s; u_j, Y)$ extracts $[u^{d-1}] J = H(s; u_j, Y)$; its $M_{kk}$ piece then vanishes on summing over $j$ against $b_j u_j^{d-1} H(s; u_j, Y)$ because $\deg_v(u_j^{d-1} H) \le 2d - 2$, leaving exactly the left-hand side of~\eqref{eq:no-pole-H}.
+\end{itemize}
+Hence $E = 0$, so $C_{ii}((s + Y) J(u_i, s; u_i, Y) \alpha(s) \gamma(Y)) = 0$ for all $i$ and all $\deg \alpha, \gamma \le a - 1$. By Theorem~\ref{thm:trans-detector} on the $2a + 1$ horizontal nodes $S$ (box $(a - 1, a - 1)$), $J(u_i, s; u_i, Y) \equiv 0$ for every $i$. Since $\deg_u J(u, s; u, Y) \le 2d - 2 < 2d$, $(u + v) \mid J$, leaving a quotient $J_1$ with column caps $\le d - 2$. Now fixing any single column $i$ and splitting the other $2d - 1$ columns into sets of sizes $d$ and $d - 1$ (multipliers of degrees $d, d - 1$ giving column degrees $\le 2d - 2$) directly isolates $C_{ii}((s + Y) J_1(u_i, s; u_i, Y) \alpha \gamma) = 0$ by Lemma~\ref{lem:ribbon}(a), forcing $(u + v) \mid J_1$. Iterating eliminates $J \equiv 0$, contradicting $V \not\equiv 0$.
+\end{proof}
+
+%=============================================================================
+\section{Four-Column Uniform Inversion and Proof of Theorem~\ref{thm:k4mn}}
+\label{sec:k4mn}
+%=============================================================================
+
+We now fix $d = 2$ (four vertical columns $T = \{t_1, t_2, t_3, t_4\}$) and establish Condition~I for $K_{2a+1, 4, 2h+1}$ for every $a \ge 2$ and $h \ge 1$.
+
+\begin{corollary}[Three-line base closure at $a = 2, d = 2$]\label{cor:a2d2}
+Condition~I holds for $K_{5, 4, 2h+1}$ for every $h \ge 1$.
+\end{corollary}
+
+\begin{proof}
+Suppose a nonzero obstruction exists on $K_{5, 4, 2h+1}$. By Propositions~\ref{prop:two-orders} and~\ref{prop:no-pole}, $1 \le L \le \min(2, 2) - g = 2 - g$ with $g \ge 1$, forcing $L = 1$ and $g = 1$. By Proposition~\ref{prop:coupled-orders}(a), $D_1$ is a nonzero polynomial of caps $(a + d, d - 2, a - 2) = (4, 0, 0)$---that is, a univariate polynomial $D_1(r)$ of degree at most $4$---which vanishes at all $5$ horizontal labels $s \in S$ (and all $4$ vertical labels $t \in T$) by incidence, forcing $D_1 \equiv 0$, contradiction.
+\end{proof}
+
+\begin{theorem}[Condition~I for $K_{2a+1, 4, 2h+1}$, all $a \ge 3, h \ge 1$]\label{thm:four-uniform}
+Condition~I holds for $K_{2a+1, 4, 2h+1}$ for every $a \ge 3$ and every $h \ge 1$.
+\end{theorem}
+
+\begin{proof}
+Suppose a nonzero obstruction exists on $K_{2a+1, 4, 2h+1}$ ($a \ge 3, h \ge 1$). By Propositions~\ref{prop:two-orders} and~\ref{prop:no-pole}, $1 \le L \le \min(a, 2) - g = 2 - g$, forcing $L = 1$ and $g = 1$. The leading grid tensor $U(x, s; X, Y)$ is supported on $c, c' \in [-1, 2]$ with $c + c' \ge 1$.
+
+\medskip\noindent\textit{Step 1 (Column inversion, unit-triangular rewrite, and factorization of $V$).}
+The highest-pole polynomial $D_1(r; X, Y)$ has caps $(a + 2, 0, a - 2)$, so it is \emph{independent of $X$}. For each of the four columns $t \in T$, vertical incidence gives $D_1(t; t, s) = 0$ for all $2a + 1 > a - 2$ horizontal labels $s \in S$, forcing $D_1(t; X, Y) \equiv 0$ identically in $(X, Y)$. Consequently, at any sampled pair of columns $(t_i, t_j)$, the simple-pole residues of $U(t_i, s; t_j, Y)$ at $s = t_i$ and $Y = t_j$ are $t_i (t_j + Y)^2 D_1(t_i; t_j, Y) = 0$ and $t_j (t_i + s)^2 D_1(t_j; t_i, s) = 0$; hence $U(t_i, s; t_j, Y)$ is a \emph{polynomial} in $(s, Y)$ of separate degrees $\le a$ (as every $g_{j, c}$ has $\deg_y \le l + c \le \min(j, a) \le a$).
+
+Substitute $t_i = 1 / (\delta u_i)$ ($i = 1, \dots, 4$) with fresh independent $u_1, \dots, u_4, \delta$, and scale $U$ and $D_1$ by a common scalar so that
+\[
+  V_\delta(u, s; v, Y) := u^2 v^2 (1 + \delta u s)(1 + \delta v Y)\, U\!\left(\frac{1}{\delta u}, s;\, \frac{1}{\delta v}, Y\right)
+\]
+is regular at $\delta = 0$ with nonzero reduction $V(u, s; v, Y)$. Each $g_{j, c}$ gives $(1 + w) g_{j, c}(x, s) = x^j w^l (1 + w)^{1 + c}$ ($w := s/x$, $l := \max(0, j - 2)$, $B := \min(j, a) - l$). Replace this basis by the unit-triangular family
+\[
+  \tilde{e}_{j, c}(x, s) := x^j w^{l + B - c} (1 + w)^{1 + c} = x^j w^l (1 + w)^{1 + c} \bigl(1 + (1 + w)\bigr)^{B - c}
+\]
+($-1 \le c \le B$). Both the forward and inverse transitions only increase $c$, so the condition $c + c' \ge 1$ is preserved identically. Under $x = 1 / (\delta u)$ and multiplication by $u^2$,
+\[
+  u^2 \tilde{e}_{j, c}\!\left(\frac{1}{\delta u}, s\right)
+  = \delta^{-j + l + B - c}\, u^{2 - j + l + B - c}\, s^{l + B - c}\, (1 + \delta u s)^{1 + c}.
+\]
+Its lowest $(u, s)$-monomial has exponents $E_u = 2 - j + l + B - c = 2 - \max(j - a, 0) - c \in [0, 2 - c]$ and $E_s = l + B - c = \min(j, a) - c \ge l \ge 0$. Since $E_s - E_u = j - 2$ recovers $j$ (and hence $l, B, c$) uniquely, distinct ordered pairs $((j, c), (j', c'))$ produce strictly distinct lowest $(u, s, v, Y)$-monomials, preventing any cancellation of minimum-$\delta$-order terms over $\F_2(S, u_1, \dots, u_4, Z)((\delta))$. Because every pair obeys $c + c' \ge 1$, every monomial of $V$ satisfies $\deg_u, \deg_v \le 3$ and total column degree $E_u + E_v \le (2 - c) + (2 - c') \le 3$. Moreover, at all $16$ sampled pairs $(u_i, u_j)$, $(1 + \delta u_i s)(1 + \delta u_j Y)$ is a unit reducing to $1$, so fixed-column polynomiality gives horizontal caps $\le (a, a)$ at all $(u_i, u_j)$, hence identically in $(u, v)$ by interpolation on $4 > 3$ nodes.
+
+Equal-row ($3 < 4$, $2a < 2a + 1$) and equal-column ($a < 2a + 1$, $3 < 4$) interpolation now factor $V$ as
+\[
+  V(u, s; v, Y) = (u + v)(s + Y)\, J(u, s; v, Y), \qquad J(u, s; v, Y) = J_0(v; s, Y) + u J_1(v; s, Y) + u^2 H(s, Y),
+\]
+where $J \not\equiv 0$ is symmetric under $(u, s) \leftrightarrow (v, Y)$, has total $(u, v)$-degree $\le 2$ and separate $(s, Y)$-caps $\le a - 1$, and $H(s, Y)$ is independent of $v$.
+
+\medskip\noindent\textit{Step 2 (Two boundary equations $L_q(H) = 0$ and $L_q(J_1) = 0$).}
+Fix arbitrary $\alpha(s), \gamma(Y)$ of degree $\le a - 1$ and a base column $k \in \{1, 2, 3, 4\}$. Let $b_1, \dots, b_4$ be the Lagrange weights on $u_1, \dots, u_4$, put $\sigma := \sum_{i=1}^4 u_i$ (so $\sum b_i u_i^m = 0, 0, 0, 1, \sigma$ for $m = 0, 1, 2, 3, 4$), and for any table $A(s; v, Y)$ write
+\[
+  L_q(A) := \sum_{i=1}^4 b_i u_i^q\, C_{ki}\bigl((s + Y) A(s; u_i, Y) \alpha(s) \gamma(Y)\bigr).
+\]
+We prove
+\begin{equation}\label{eq:four-uniform-L}
+  L_q(H) = 0 \quad (q = 0, 1, 2), \qquad L_q(J_1) = 0 \quad (q = 0, 1).
+\end{equation}
+For $H$, apply Proposition~\ref{prop:coupled-orders}(a) at $L = 1$ with first test $r \alpha(r)$ (deg $\le a \le a + 1$), column test $X^{2 - q}$ (deg $2 - q \le 2$), and horizontal test $\gamma(Y)$ (deg $\le a - 1 \le a + 1$). Vertical sources vanish \emph{identically} since $D_1(t_i; \cdot) \equiv 0$. At a horizontal source $s$, extracting the simple-pole residue at $x = s$ in $V_\delta$ yields the exact identity
+\[
+  D_1\!\left(s; \frac{1}{\delta v}, Y\right) = \delta^2 (\delta s)^2 \frac{V_\delta(1 / (\delta s), s; v, Y)}{(1 + \delta v Y)^3}.
+\]
+Because $V_\delta$ is regular of $u$-degree $\le 3$, the right-hand side has no $\delta^{\le 0}$-terms and has $\delta^1$-coefficient $[u^3] V / s = (s + Y) H(s, Y) / s$. Combining $\lambda_s = \delta^4 W C_s(1 + O(\delta))$, $B_{t_i} = \delta^3 W b_i u_i^2$, $t_i^{2 - q} = \delta^{-(2 - q)} u_i^{-(2 - q)}$, and the star lift at $k$ strips $\delta^{6 + q} W^2$ and yields $L_q(H) = 0$ for $q = 0, 1, 2$.
+
+For $J_1$, apply Proposition~\ref{prop:coupled-orders}(b) at $b = 0$ with $q_{\mathrm{test}}(x, s) = \alpha(s)$ and $Q_{\mathrm{test}}(X, Y) = X^{1 - q} \gamma(Y)$ ($q \in \{0, 1\}$; both fit caps $(1, a)$), replacing the first grid chain on $U_0$ ($c \le 0$) by a fixed tree lift $T_0$ containing star $k$. For \emph{every} omitted term ($c \in \{1, 2\}$), the first slot $B_x C_s g_{j, c}(x, s) \alpha(s) / (x + s) = B_x C_s x^{j - l - c} s^l (x + s)^{c - 1} \alpha(s)$ is a polynomial of caps $(\min(j, 2) - 1,\, (l + c - 1) + (a - 1)) \le (1, 2a - 2) \le (2d - 2, 2a - 1)$, so its boundary is \emph{identically zero} by~\eqref{eq:lagrange}. Because $T_0(0) = 0$, restoring all omitted $c \ge 1$ terms after the tree lift leaves the pairing equal to zero without any condition on the omitted second slot. Under $t_i = 1 / (\delta u_i)$, $B_{t_i} u_i^{-2} (t_i + s)^{-1} = \delta^4 W b_i u_i (1 + \delta u_i s)^{-1}$ and $B_{t_j} u_j^{-2} t_j^{1 - q} (t_j + Y)^{-1} = \delta^{3 + q} W b_j u_j^q (1 + \delta u_j Y)^{-1}$. Taking $\delta \to 0$ gives
+\[
+  R_D\Bigl(T_0\bigl(\partial_1\bigl[u v^q V(u, s; v, Y) \alpha(s) \gamma(Y)\bigr]\bigr),\; \text{slot } 2\Bigr) = 0 \qquad (q = 0, 1),
+\]
+with weights $b_i C_s$ in each slot. The vertical boundary vanishes ($\deg_s \le 2a - 1$), while the horizontal boundary sums $u(u + v)(J_0 + u J_1 + u^2 H) = u^4 H + u^3(J_1 + v H) + O(u^2)$ over $u_i$ against $b_i$, lifting via star $k$ to $L_q(J_1) + L_{q + 1}(H) + \sigma L_q(H) = 0$. Using $L_q(H) = L_{q + 1}(H) = 0$ yields $L_q(J_1) = 0$ for $q = 0, 1$. All identities also hold with $\alpha$ and $\gamma$ exchanged.
+
+\medskip\noindent\textit{Step 3 (Three-stage diagonal descent).}
+Consider the full weighted $R_D$-pairing of $Z_{p, q} := (s + Y) J(u, s; v, Y) u^p v^q \alpha(s) \gamma(Y)$ for all six pairs $(p, q) \in \{0, 1, 2\} \times \{0, 1\}$. Neither slot has a vertical boundary ($\deg_s, \deg_Y \le 2a - 1$). A horizontal boundary requires $u$- or $v$-degree $\ge 3$; since the total $(u, v)$-degree of $Z_{p, q}$ is $\le 2 + p + q \le 5 < 6$, \emph{no monomial has simultaneous horizontal boundaries}. By Lemma~\ref{lem:ribbon}(a) and~(b) (when one slot is a cycle, swapping slots preserves $R_D$), the pairing of $Z_{p, q}$ equals the first-boundary lift plus the swapped second-boundary lift:
+\begin{itemize}
+  \item First-boundary lift: $0$ for $p = 0$; $L_q(H)$ for $p = 1$; $L_q(J_1) + \sigma L_q(H)$ for $p = 2$.
+  \item Second-boundary lift (using $J(u, s; v, Y) = J(v, Y; u, s)$): $0$ for $q = 0$; $L_p^{\gamma, \alpha}(H)$ for $q = 1$.
+\end{itemize}
+By~\eqref{eq:four-uniform-L}, every pair vanishes. On the other hand, distinct columns ($i \ne j$) vanish in $R_D(Z_{p, q})$ by grid crossing zeros and $(s + Y)$, leaving
+\[
+  \sum_{i=1}^4 b_i^2 u_i^{p + q}\, C_{ii}\bigl((s + Y) J(u_i, s; u_i, Y) \alpha(s) \gamma(Y)\bigr) = 0 \qquad (p + q \in \{0, 1, 2, 3\}).
+\]
+By Vandermonde on the four distinct nodes $u_1, \dots, u_4$, each $C_{ii}$ vanishes individually for all $\deg \alpha, \gamma \le a - 1$. Theorem~\ref{thm:trans-detector} on the $2a + 1$ horizontal nodes $S$ forces $J(u_i, s; u_i, Y) \equiv 0$ for all $i = 1, \dots, 4$. Since $\deg_u J(u, s; u, Y) \le 2 < 4$, $(u + v) \mid J$.
+
+Write $J = (u + v) J'$, where $J'$ is symmetric of total $(u, v)$-degree $\le 1$ with $[u] J' = H(s, Y)$ and $[v] J' = H(Y, s)$. Repeating the exact same six tests $(p, q) \in \{0, 1, 2\} \times \{0, 1\}$ on $J'$ produces only the single boundary term $L_q(H) = 0$ at $p = 2$ (and zero second boundary), forcing $(u + v) \mid J'$. Finally, $J'' := J' / (u + v)$ is constant in $(u, v)$, so both slots are cycles for all six tests, forcing $J'' \equiv 0$, hence $V \equiv 0$, contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:k4mn}]
+For $K_{4, m, n}$ ($m, n \ge 1$): if $\min(m, n) = 1$, apply Proposition~\ref{prop:a0}; if $\min(m, n) = 2$, apply Appendix~\ref{app:k2mn} (or Ho~\cite{Ho13}); if $\min(m, n) = 3$, apply Theorem~\ref{thm:k3mn}. Assume $m, n \ge 4$.
+\begin{itemize}
+  \item \emph{Both odd ($m = 2a + 1 \ge 5$, $n = 2h + 1 \ge 5$):} Theorem~\ref{thm:reduction}(a) applies directly to $K_{2a+1, 4, 2h+1}$, settled by Corollary~\ref{cor:a2d2} ($a = 2$) and Theorem~\ref{thm:four-uniform} ($a \ge 3$).
+  \item \emph{One odd, one even ($m = 2a + 1 \ge 5$, $n = 2c \ge 4$):} Theorem~\ref{thm:reduction}(b) reduces to Condition~I on $K_{3, 2c, 2a+1}$ (Theorem~\ref{thm:first-spokes}) and $K_{2a+1, 4, 2c-1}$ (Corollary~\ref{cor:a2d2} and Theorem~\ref{thm:four-uniform}).
+  \item \emph{Both even ($m = 2b \ge 4$, $n = 2c \ge 4$):} Theorem~\ref{thm:reduction}(d) averages over the three vertex deletions $K_{3, 2b, 2c}$ (Theorem~\ref{thm:k3mn}), $K_{4, 2b-1, 2c}$, and $K_{4, 2b, 2c-1}$ (one-odd case above).
+\end{itemize}
+For all-odd $K_{5, 2a+1, 2b+1}$ ($a, b \ge 0$): if $a = 0$ or $b = 0$, apply Proposition~\ref{prop:a0}; if $a = 1$ or $b = 1$, apply Theorem~\ref{thm:k3mn}; if $a, b \ge 2$, Theorem~\ref{thm:reduction}(c) deletes one vertex from the $5$-part and reduces to Condition~I on $K_{2a+1, 4, 2b+1}$, settled by Corollary~\ref{cor:a2d2} ($a = 2$) and Theorem~\ref{thm:four-uniform} ($a \ge 3$). Matching~\cite{Har71,GHLPRY17} completes the proof.
+\end{proof}
+
+%=============================================================================
+\section{Five-Row Infinite Families and Proof of Theorem~\ref{thm:k5-families}}
+\label{sec:k5-families}
+%=============================================================================
+
+We now fix $a = 2$ (five horizontal rows $S = \{s_1, \dots, s_5\}$), arbitrary even column count $2d$ ($d \ge 2$), and arbitrary odd radial count $2h + 1$ ($h \ge 1$), and prove Theorem~\ref{thm:k5-families} completely without computer certificates. Put $A(r) := \prod_{s \in S}(r + s)$.
+
+\begin{proposition}[Six-line order-gap lemma at $a = 2$ and kill of $d = 2, 3$]\label{prop:five-row-gap}
+Suppose a nonzero Condition~I obstruction $F$ exists on $K_{5, 2d, 2h+1}$ ($d \ge 2, h \ge 1$). Then $L = 1$, $g = 1$, and the entire free mixed (spoke, grid) series starts at order $\epsilon^{n - 1}$ with leading term
+\[
+  N_{n - 1}(r, z; X, Y) = (X + Y)^2 A(r)(r + X)\, E(r, z; X),
+\]
+where $E(r, z; X)$ is independent of $Y$, has degree caps $(d - 4, h - 1, d - 3)$ in $(r, z, X)$, vanishes at every vertical-spoke / grid-edge crossing $(z_l t, X s)$, and has nonzero top $z$-coefficient
+\[
+  e(r, X) := [z^{h - 1}] E(r, z; X) = \frac{D_1(r; X)}{A(r)(r + X)} \not\equiv 0.
+\]
+In particular, Condition~I holds for $K_{5, 4, 2h+1}$ ($d = 2$) and $K_{5, 6, 2h+1}$ ($d = 3$) for all $h \ge 1$.
+\end{proposition}
+
+\begin{proof}
+By Propositions~\ref{prop:two-orders} and~\ref{prop:no-pole}, $1 \le L \le \min(2, d) - g = 2 - g$ with $g \ge 1$, forcing $L = 1$ and $g = 1$ (so $m = n + 1$). In the basis~\eqref{eq:basis-change} at $a = 2$, every index satisfies $b' = k' - h \le \min(j', 2) - l' \le 2$. Hence by~\eqref{eq:two-order-ineq}, \emph{every} term in the mixed series has starting order
+\[
+  \lambda = \tau + b^+ + (b')^- = \bigl(\tau + b^+ + (b')^+\bigr) - b' \ge m - 2 = n - 1.
+\]
+Thus there are zero mixed terms of order $< n - 1$, so moving horizontal coordinates produce no derivative terms at order $\epsilon^{n - 1}$, and the leading mixed coefficient $N_{n - 1}$ vanishes on all unperturbed mixed adjacent and crossing samples. Moreover, achieving $\lambda = n - 1$ forces $b' = 2$ (so $l' = 0$, $2 \le j' \le d$, grid slot $(X + Y)^2 X^{j' - 2}$, independent of $Y$) and $b \le -1$ (so $k \le h - 1$), giving $N_{n - 1}(r, z; X, Y) = (X + Y)^2 D_{\mathrm{mix}}(r, z; X)$ with caps $(d + 2, h - 1, d - 2)$ and top coefficient $[z^{h - 1}] D_{\mathrm{mix}} = D_1(r; X) \not\equiv 0$.
+
+Horizontal adjacency gives $D_{\mathrm{mix}}(s, z_l; t) = 0$ on all $2d > d - 2$ columns and $2h + 1 > h - 1$ radials, so $A(r) \mid D_{\mathrm{mix}}(r, z; X)$. Write $Q_1 := D_{\mathrm{mix}} / A(r)$ (caps $(d - 3, h - 1, d - 2)$). Vertical adjacency gives $Q_1(t, z_l; t) = 0$ for all $2d$ columns $t \in T$ (as $A(t) \ne 0$) against $\deg_r Q_1(r, z; r) \le 2d - 5 < 2d$, so $(r + X) \mid Q_1$, giving $D_{\mathrm{mix}} = A(r)(r + X) E(r, z; X)$ with the stated caps and zeros. At $d = 2$ ($\deg_r D_1 \le 4 < 5$) or $d = 3$ ($\deg_r E \le -1$), this forces $D_1 \equiv 0$, contradiction.
+\end{proof}
+
+\begin{proposition}[Row-transfer product moments and computer-free kill of $d = 4, 5$]\label{prop:d4-d5}
+Condition~I holds for $K_{5, 8, 2h+1}$ ($d = 4$) and $K_{5, 10, 2h+1}$ ($d = 5$) for every $h \ge 1$.
+\end{proposition}
+
+\begin{proof}
+Suppose a nonzero obstruction exists for $d \ge 4, h \ge 1$, and let $E(r, z; X)$ and $e(r, X) = [z^{h - 1}] E \not\equiv 0$ (caps $(d - 4, d - 3)$) be given by Proposition~\ref{prop:five-row-gap}. For any two vertices $a_1, a_2 \in S \cup Z$, define the vertical-weighted pairing $L_{a_1, a_2}(H) := \sum_{t, u \in T} B_t B_u H(t, u) R_D((a_1, t), (a_2, u))$. For any polynomial $H(r, X)$ of separate degrees $\le 2d - 2$, pairing the $T$-cycle ($s$-star plus $z_l$-star) with the $T$-cycle ($v$-star plus $s$-star) via Lemma~\ref{lem:ribbon}(a) gives the four-term identity
+\begin{equation}\label{eq:row-four-term}
+  L_{s, v}(H) + L_{s, s}(H) = L_{z_l, v}(H) + L_{z_l, s}(H) \qquad (\forall s, v \in S,\ \forall z_l \in Z).
+\end{equation}
+
+\medskip\noindent\textit{Step 1 (Row transfer and symmetric common form $C(i, j)$).}
+Take $H = (r + X) E(r, z_l; X) Q(r, X)$ with $\deg_r Q \le d + 1$ and $\deg_X Q \le d$ (so $\deg_r H, \deg_X H \le 2d - 2$). On the right-hand side of~\eqref{eq:row-four-term}, equal columns are killed by $(r + X)$ and crossings are killed by Proposition~\ref{prop:five-row-gap}, so the right-hand side vanishes identically for all $2h + 1$ radial nodes $z_l$. Extracting $[z^{h - 1}]$ by interpolation on $Z$ yields
+\begin{equation}\label{eq:row-transfer}
+  L_{s, s}\bigl((r + X) e(r, X) Q(r, X)\bigr) = L_{s, v}\bigl((r + X) e(r, X) Q(r, X)\bigr) \qquad (\forall \deg_r Q \le d + 1,\ \deg_X Q \le d).
+\end{equation}
+Set $W(r, X) := e(r, X) e(X, r)$ (symmetric, caps $(2d - 7, 2d - 7)$) and, for $0 \le i, j \le 4$, define $C_s(i, j) := L_{s, s}((r + X) W(r, X) r^i X^j)$. Because $Q(r, X) := e(X, r) r^i X^j$ has $\deg_r Q \le (d - 3) + 4 = d + 1$ and $\deg_X Q \le (d - 4) + 4 = d$, \eqref{eq:row-transfer} gives $C_s(i, j) = L_{s, v}((r + X) W r^i X^j)$. On distinct rows $s \ne v$, $(t, s)$ and $(u, v)$ ($t \ne u$) are disjoint edges (so $R_D$ is symmetric) and $(r + X)$ kills $t = u$, so swapping slots gives $L_{s, v}((r + X) W r^i X^j) = L_{v, s}((r + X) W r^j X^i) = C_v(j, i)$. On a single row $v$, $C_v(i, j) + C_v(j, i) = \sum_{t \ne u} B_t B_u (t + u) W(t, u) t^i u^j = 0$ by~\eqref{eq:lagrange} in $t$ (since $\deg_r((r + X) W r^i X^j) \le 2d - 2$ and the diagonal vanishes). Thus $C(i, j) := C_s(i, j)$ is \emph{independent of $s \in S$ and symmetric in $(i, j)$} for all $0 \le i, j \le 4$.
+
+\medskip\noindent\textit{Step 2 (Vanishing of $C(i, j)$ whenever $i$ or $j \in \{1, 2, 3\}$).}
+Because $D_1(s; X) = A(s)(s + X) e(s, X) = 0$ for every $s \in S$, the simple poles of $U(r, s; X, v)$ at $r = s$ and $X = v$ have zero numerators, so $K_{sv}(r, X) := U(r, s; X, v)$ is a polynomial of separate degrees $\le d$ in $(r, X)$ vanishing on all grid adjacencies ($K_{sv}(t, t) = 0$ for all $t \in T$) and all grid crossings (and $K_{ss}(t, u) = 0$ for all $t, u \in T$). For any $0 \le i \le 2$ and $0 \le l \le 1$, apply~\eqref{eq:row-four-term} to $H = E(r, z_m; X) r^i X^l K_{sv}(r, X)$ ($\deg_r H \le (d - 4) + 2 + d = 2d - 2$, $\deg_X H \le (d - 3) + 1 + d = 2d - 2$): equal columns are killed by $K_{sv}(t, t) = 0$ and mixed crossings by $E$, so interpolating $[z^{h - 1}]$ and using grid zeros of $K_{sv}$ yields
+\[
+  L_{s, s}\bigl(e(r, X) r^i X^l K_{sv}(r, X)\bigr) = L_{s, v}\bigl(e(r, X) r^i X^l K_{sv}(r, X)\bigr) = 0 \qquad (\forall s, v \in S).
+\]
+Now sum over $v \in S$ against $C_v v^k$ ($k \in \{0, 1\}$). In $U(r, s; X, v)$, every $c' \ge 0$ term has $\deg_v \le 2$, so multiplying by $v^k$ gives $\deg_v \le 3 = |S| - 2$, summing to zero by~\eqref{eq:lagrange}. Every $c' = -1$ term (forced to have $c = 2$) has slot-$2$ factor $X^{j' - l' + 1} v^{l'} / (X + v) \equiv X^{j' + 1} / (X + v) \pmod{\text{poly in } v \text{ of deg } \le 1}$, whose polynomial remainder also sums to zero, leaving the simple fraction $(r + s)^2 X (r + X) e(X, r) A(X) / (X + v)$. Since $\sum_{v \in S} C_v v^k A(X) / (X + v) = X^k$ (Lagrange interpolation of $v^k$ on $S$), we obtain
+\[
+  0 = L_{s, s}\bigl((r + X) W(r, X) r^i (r^2 + s^2) X^{k + 1 + l}\bigr) = C(i + 2, k + 1 + l) + s^2 C(i, k + 1 + l).
+\]
+Since $C$ is independent of $s$ and $|S| = 5 \ge 2$, comparing two distinct $s \in S$ forces $C(i, j) = 0$ for all $(i, j) \in \{0, 1, 2, 3, 4\}^2$ with $j \in \{1, 2, 3\}$, and by symmetry whenever $i \in \{1, 2, 3\}$.
+
+\medskip\noindent\textit{Step 3 (Divisibility $(r + X) \mid e$ and contradiction for $d = 4, 5$).}
+Put $f(r, X) := r e(r, X)$. Expanding $0 = C(1, 1) = \sum_{p < q} B_p B_q (t_p + t_q) f(t_p, t_q) f(t_q, t_p)$ via symmetry of $f(r, X) f(X, r)$ and~\eqref{eq:lagrange} in $t_q$ (since $\deg_X(f(r, X) f(X, r)) \le 2d - 6 \le 2d - 2$) gives
+\[
+  0 = C(1, 1) = \sum_{p \ne q} B_p B_q t_p f(t_p, t_q) f(t_q, t_p) = \sum_{p=1}^{2d} t_p \bigl(B_p\, f(t_p, t_p)\bigr)^2.
+\]
+Differentiating with respect to each $t_j \in T$ kills every square in $\K$ and gives $t_j e(t_j, t_j) = 0$, hence $e(t_j, t_j) = 0$ for all $2d$ nodes $t_j$. Since $\deg e(r, r) \le 2d - 7 < 2d$, we get $(r + X) \mid e(r, X)$, so $e(r, X) = (r + X) F(r, X)$ with $F \not\equiv 0$ of caps $(d - 5, d - 4)$.
+\begin{itemize}
+  \item For $d = 4$ ($K_{5, 8, 2h+1}$): $\deg_r F \le -1$, forcing $F \equiv 0$, contradiction.
+  \item For $d = 5$ ($K_{5, 10, 2h+1}$): $F(r, X) = f_0 + f_1 X$ for some $(f_0, f_1) \in \K^2 \setminus \{(0, 0)\}$. Define the nonzero symmetric polynomial $g(r, X) := (r + X)(f_0 + f_1 r)(f_0 + f_1 X) \in \Sym(\Pbox_{2, 2}) \subset \Sym(\Pbox_{3, 3}) = \Sym(\Pbox_{d-2, d-2})$. Using $W(r, X) = (r + X)^2 (f_0 + f_1 r)(f_0 + f_1 X)$ and the characteristic-$2$ identity
+  \[
+    X(r + X)(f_0 + f_1 r)(f_0 + f_1 X) = f_0^2(X^2 + r X) + f_0 f_1(X^3 + r^2 X) + f_1^2(r X^3 + r^2 X^2),
+  \]
+  we evaluate $\Phi(g)$ for the tournament $L^{(s)}$ at row $s$ as
+  \[
+    \Phi(g) = f_0^2\bigl(C(0, 2) + C(1, 1)\bigr) + f_0 f_1\bigl(C(0, 3) + C(2, 1)\bigr) + f_1^2\bigl(C(1, 3) + C(2, 2)\bigr) = 0,
+  \]
+  since all six entries have at least one index in $\{1, 2, 3\}$. This contradicts Lemma~\ref{lem:sym-even-detector}(a) (over $\K = \F_2(T)(S, Z)$, allowing $f_0, f_1$ to depend arbitrarily on $T$). \qedhere
+\end{itemize}
+\end{proof}
+
+Finally, we prove the all-$d$ convex-subdrawing closure (Theorem~\ref{thm:k5-families}(b)) by inverting the five horizontal rows \emph{without any basis change}.
+
+\begin{proposition}[Five-row $\delta$-inversion and unconditional all-$d$ convex closure]\label{prop:five-row-convex}
+Let $d \ge 2$ and $h \ge 1$. For any good drawing $D$ of $K_{5, 2d, 2h+1}$ whose induced $K_{5, 2d}$ subdrawing is convex, Condition~I holds on $D$.
+\end{proposition}
+
+\begin{proof}
+Suppose a nonzero Condition~I obstruction exists on $D$. By Proposition~\ref{prop:five-row-gap}, $L = 1$, $g = 1$, $U(x, y; X, Y)$ is supported on $c, c' \in [-1, 2]$ with $c + c' \ge 1$, and $U(x, s_i; X, s_j)$ is polynomial of caps $(d, d)$ in $(x, X)$ at every pair of rows $(s_i, s_j)$. Substitute $s_i = 1 / (\delta u_i)$ ($i = 1, \dots, 5$) with fresh independent $u_1, \dots, u_5, \delta$, and scale $U$ and $D_1$ by a common scalar so that
+\[
+  V_\delta(x, u; X, v) := u^2 v^2 (1 + \delta x u)(1 + \delta X v)\, U\!\left(x, \frac{1}{\delta u};\, X, \frac{1}{\delta v}\right)
+\]
+is regular at $\delta = 0$ with nonzero reduction $V(x, u; X, v)$.
+
+\medskip\noindent\textit{Step 1 (Zero-basis-change monomial weights and factorization).}
+For each original grid basis function $g_{j, c}(x, y) = x^{j - l - c} y^l (x + y)^c$ ($0 \le j \le d + 2$, $l = \max(0, j - d)$, $-1 \le c \le \min(j, 2) - l$),
+\[
+  u^2 (1 + \delta x u)\, g_{j, c}\!\left(x, \frac{1}{\delta u}\right)
+  = \delta^{-l - c}\, u^{2 - l - c}\, x^{j - l - c}\, (1 + \delta x u)^{1 + c}.
+\]
+Its lowest $(u, x)$-monomial has $E_u = 2 - l - c \in [0, 2 - c]$ and $E_x = j - l - c = \min(j, d) - c \in [0, d - c]$. Since $E_x - E_u = j - 2$ recovers $(j, l, c)$ uniquely, all ordered basis products have strictly distinct lowest monomials, so no cancellation of minimum-$\delta$-order terms occurs over $\F_2(T, u_1, \dots, u_5, Z)((\delta))$. For any polynomial $P$, write $\deg_{x, v}(P)$ for the maximum of $p_x + p_v$ over occurring monomials $x^{p_x} u^{p_u} X^{p_X} v^{p_v}$ (and similarly $\deg_{X, u}, \deg_{u, v}, \deg_{x, X}$); note that these weights are additive under multiplication. Because $c + c' \ge 1$, every monomial of $V$ satisfies $\deg_u, \deg_v \le 3$, $\deg_{u, v}(V) \le 3$, $\deg_{x, X}(V) \le 2d - 1$, and $\deg_{x, v}(V), \deg_{X, u}(V) \le d + 1$. Fixed-row polynomiality at all $25$ pairs $(u_i, u_j)$ and interpolation on $5 > 3$ nodes force separate $(x, X)$-caps $\le d$. Equal-column ($3 < 5, 2d - 1 < 2d$) and equal-row ($d < 2d, 3 < 5$) interpolation yield
+\[
+  V(x, u; X, v) = (u + v)(x + X)\, J(x, u; X, v),
+  \qquad
+  J = J_0(v) + u J_1(v) + u^2 H(x, X),
+\]
+where $J \not\equiv 0$ is symmetric under $(x, u) \leftrightarrow (X, v)$, with $\deg_{u, v}(J) \le 2$, separate $(x, X)$-caps $\le d - 1$, $\deg_{x, X}(J) \le 2d - 2$, mixed weight bounds $\deg_{x, v}(J), \deg_{X, u}(J) \le d - 1$, and $H(x, X)$ independent of $v$. Furthermore, $V_\delta(x, 1/(\delta x); X, v) = \delta^{-4} x^{-2} (1 + \delta X v)^3 D_1(x; X)$, where $D_1(x; X) = A(x)(x + X) e(x, X)$ and $A(x) = \delta^{-5}(\prod u_i)^{-1}(1 + O(\delta))$, so $H(x, X) = x (\prod u_i)^{-1} [\delta^6] e(x, X)$ inherits $\deg_x H \le d - 3$ and $\deg_X H \le d - 3$.
+
+\medskip\noindent\textit{Step 2 (Boundary equations, interior/corner vanishing, and mixed-boundary identity).}
+Let $c_1, \dots, c_5$ be the Lagrange weights on $u_1, \dots, u_5$, and put $R_{ij}(f) := L_{s_i, s_j}(f)$.
+\begin{enumerate}
+  \item \emph{Boundary equation for $H$:} Applying Proposition~\ref{prop:coupled-orders}(a) at $L = 1$ with tests $r \alpha(r)$ ($\deg \alpha \le d$), $\gamma(X)$ ($\deg \gamma \le d$), and $Y^{3 - q}$ ($0 \le q \le 3$) cancels $A(r)$ against $\lambda_r$ and yields, in the $\delta \to 0$ limit,
+  \begin{equation}\label{eq:five-H-bdry}
+    L_q(H) := \sum_{j=1}^5 c_j u_j^q\, R_{kj}\bigl((x + X) H(x, X) \alpha(x) \gamma(X)\bigr) = 0 \qquad (q = 0, 1, 2, 3).
+  \end{equation}
+  \item \emph{Restored $b = 0$ equation:} Applying Proposition~\ref{prop:coupled-orders}(b) at $b = 0$ with $q_{\mathrm{test}}(x, y) = y^{2 - r} \alpha(x)$ ($0 \le r \le 2, \deg \alpha \le d - 1$) and $Q_{\mathrm{test}}(X, Y) = Y^{2 - q} \gamma(X)$ ($0 \le q \le 2, \deg \gamma \le d - 1$), every omitted $c \in \{1, 2\}$ term has polynomial first slot of caps $(\min(j, d) - 1 + \deg \alpha,\, l + c - 1 + 2 - r) \le (2d - 2, 3)$, hence zero boundary by~\eqref{eq:lagrange}. Restoring all omitted terms after the fixed tree lift $T_0$ and letting $\delta \to 0$ gives $F_{\mathrm{lift}}(u^r v^q V \alpha \gamma) = 0$ for all $0 \le r, q \le 2$ and $\deg \alpha, \gamma \le d - 1$, where $F_{\mathrm{lift}}(Z) := R_D(T_0(\partial_1 Z), \text{slot } 2)$.
+  \item \emph{Interior vanishing:} For $\deg \alpha, \gamma \le d - 2$ and $0 \le p, q \le 2$, $Z := (x + X) J u^p v^q \alpha \gamma$ has no column boundaries ($\deg_x, \deg_X \le 2d - 2$) and never two row boundaries ($\deg_{u, v}(Z) \le 6 < 8$). Its only row-boundary lifts are $L_q(H) = 0$ (at $p = 2$) and $L_p^{\gamma, \alpha}(H) = 0$ (at $q = 2$). Off-row terms vanish by grid crossings and $(x + X)$; Vandermonde on $p + q \in \{0, 1, 2, 3, 4\}$ gives $R_{ii}((x + X) J(x, u_i; X, u_i) \alpha \gamma) = 0$ for all $1 \le i \le 5$.
+  \item \emph{Corner vanishing:} For $0 \le n \le 4$, put $p := \lceil n/2 \rceil$, $q := \lfloor n/2 \rfloor$, and $Z_n := (x + X) J u^p v^q x^{d - 1} X^{d - 1}$. Every monomial of $Z_n$ has at least one cycle slot: $\deg_{u, v}(Z_n) \le 6 < 8$; $\deg_{x, X}(Z_n) \le (2d - 1) + (2d - 2) = 4d - 3 < 4d - 2$; and $\deg_{x, v}(Z_n), \deg_{X, u}(Z_n) \le 1 + (d - 1) + (d - 1) + 2 = 2d + 1 < 2d + 3 = (2d - 1) + 4$. By Lemma~\ref{lem:ribbon}(a)--(b), $R_D(Z_n) = F_{\mathrm{lift}}(Z_n) + F_{\mathrm{lift}}(Z_n^t)$. For even $n$, $p = q$ and $Z_n = Z_n^t$, so $R_D(Z_n) = 0$ in characteristic~$2$; for odd $n$, $p = q + 1$ and $Z_n + Z_n^t = u^q v^q V x^{d-1} X^{d-1}$, so $R_D(Z_n) = F_{\mathrm{lift}}(u^q v^q V x^{d-1} X^{d-1}) = 0$ by~(2). Vandermonde on $n \in \{0, 1, 2, 3, 4\}$ gives $R_{ii}((x + X) J(x, u_i; X, u_i) x^{d-1} X^{d-1}) = 0$ for all $1 \le i \le 5$.
+  \item \emph{Mixed-boundary identity:} Write $A_{\mathrm{col}}(u; X) := [x^{d - 1}] J(x, u; X, v)$. Because $\deg_{x, v}(J) \le d - 1$ and $\deg_x H \le d - 3$, $A_{\mathrm{col}}(u; X) = A_0(X) + u A_1(X)$ is independent of $v$ with $\deg A_0 \le d - 1$ and $\deg A_1 \le d - 2$. For $\alpha(x) = x^{d - 1}$, $\deg \gamma \le d - 2$, and $0 \le p, q \le 2$, the $x^{2d - 1}$-coefficient of $(x + X) J u^p v^q x^{d - 1} \gamma(X)$ produces a row-only boundary $c_i u_i^p A_{\mathrm{col}}(u_i; X)$ at $s_i$ (zero sum over $i$ since $\deg_u(u^p A_{\mathrm{col}}) \le 3 < 4$), while $L_q(H) = 0$ kills the row boundaries at $p = 2, q = 2$. Lifting that boundary to a fixed base column $t_0 \in T$ yields
+  \begin{equation}\label{eq:five-mixed-bdry}
+    \sum_{i=1}^5 c_i^2 u_i^{p + q}\, R_{ii}\bigl((x + X) J(x, u_i; X, u_i) x^{d - 1} \gamma(X)\bigr) = K(p, q; \gamma),
+  \end{equation}
+  where $K(p, q; \gamma) := \sum_{i, j=1}^5 c_i c_j u_i^p u_j^q \sum_{X \in T} B_X \gamma(X) A_{\mathrm{col}}(u_i; X) R_D((t_0, s_i), (X, s_j))$.
+\end{enumerate}
+
+\medskip\noindent\textit{Step 3 (Natural exterior cuts on convex $K_{5, 2d}$ and collapse).}
+Now equip every vertex of the convex $K_{5, 2d}$ subdrawing with its natural exterior rotation cut (pointing outward from the disk). Fix $t_0 \in T$ and any two distinct rows $s_i, s_j \in S$. The boundary points $s_i, t_0$ partition the circle minus $\{s_i, t_0\}$ into two open counterclockwise arcs $A_1 := (s_i, t_0)$ and $A_2 := (t_0, s_i)$. Walking clockwise from the exterior ray at $s_i$ visits $A_2$, then $t_0$, then $A_1$, so $R_D((t_0, s_i), (X, s_i))$ equals $1$ for $X \in A_1 \cup \{t_0\}$ and $0$ for $X \in A_2$. For $j \ne i$:
+\begin{itemize}
+  \item If $s_j \in A_1$: chords $(t_0, s_i)$ and $(X, s_j)$ cross iff $X \in A_2$; at $X = t_0$, walking clockwise from the exterior ray at $t_0$ visits $A_1 \ni s_j$ before $s_i$, so $s_j \prec_{t_0} s_i$ and $R_D((t_0, s_i), (t_0, s_j)) = 0$. Hence $R_D((t_0, s_i), (X, s_j)) = 1 + R_D((t_0, s_i), (X, s_i))$ for all $X \in T$.
+  \item If $s_j \in A_2$: chords $(t_0, s_i)$ and $(X, s_j)$ cross iff $X \in A_1$; at $X = t_0$, $s_i \prec_{t_0} s_j$, so $R_D((t_0, s_i), (t_0, s_j)) = 1$. Hence $R_D((t_0, s_i), (X, s_j)) = R_D((t_0, s_i), (X, s_i))$ for all $X \in T$.
+\end{itemize}
+In both cases $R_D((t_0, s_i), (X, s_j)) + R_D((t_0, s_i), (X, s_i))$ is independent of $X \in T$. Since $\deg_X(\gamma(X) A_{\mathrm{col}}(u_i; X)) \le (d - 2) + (d - 1) = 2d - 3 < 2d - 1$, \eqref{eq:lagrange} implies that the inner $X$-sum in $K(p, q; \gamma)$ is independent of $j$. The outer $j$-sum then factors out $\sum_{j=1}^5 c_j u_j^q = 0$ ($q \le 2 < 4$), giving $K(p, q; \gamma) \equiv 0$ identically.
+
+By~\eqref{eq:five-mixed-bdry} and Vandermonde on $p + q \in \{0, 1, 2, 3, 4\}$, we obtain $R_{ii}((x + X) J(x, u_i; X, u_i) Q) = 0$ for all $Q \in \Pbox_{d-1, d-2} \cup \{x^{d-1} X^{d-1}\}$ and every $1 \le i \le 5$. Lemma~\ref{lem:sym-even-detector}(c) (full-square symmetric even-tournament detector) forces $J(x, u_i; X, u_i) \equiv 0$ for all $i$, so $(u + v) \mid J$. Setting $J' := J / (u + v)$, additivity of the mixed weight bounds immediately gives $\deg_{x, v}(J'), \deg_{X, u}(J') \le d - 2$, so separate $(x, X)$-caps of $J'$ drop to $\le d - 2$. Repeating Step~2(3) (with the sole boundary lift $L_q(H) = 0$ at $p = 2$) and applying Lemma~\ref{lem:sym-even-detector}(b) (interior square) kills $J'(x, u_i; X, u_i) \equiv 0$, so $(u + v) \mid J'$. Finally $J'' := J' / (u + v)$ is constant in $(u, v)$ and has caps $\le (d - 2, d - 2)$, so both slots are cycles and Lemma~\ref{lem:sym-even-detector}(b) forces $J'' \equiv 0$, contradicting $V \not\equiv 0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:k5-families}]
+For~(a), the case $d = 1$ ($K_{5, 2, 2h+1}$) follows from Appendix~\ref{app:k2mn}; $d = 2, 3$ follow from Theorem~\ref{thm:reduction}(a) and Proposition~\ref{prop:five-row-gap}; $d = 4, 5$ follow from Theorem~\ref{thm:reduction}(a) and Proposition~\ref{prop:d4-d5}; equality follows from~\cite{Har71,GHLPRY17}. For~(b), $d = 1$ follows from Appendix~\ref{app:k2mn} and $d \ge 2$ follows from Theorem~\ref{thm:reduction}(a) and Proposition~\ref{prop:five-row-convex}.
+\end{proof}
+
+\begin{remark}[The open frontier at $l = 5$]\label{rem:open-l5}
+In Proposition~\ref{prop:d4-d5}, once $d \ge 6$ ($K_{5, 2d, 2h+1}$) the quotient $F(r, X) = e(r, X) / (r + X)$ has caps $(d - 5, d - 4)$ with $\deg_r F \ge 1$ and $\deg_X F \ge 2$, so the univariate linear reduction into the single symmetric $\Phi(g)$ identity used at $d = 5$ no longer applies directly. On the $\delta$-inversion side (Proposition~\ref{prop:five-row-convex}), Steps~1 and~2 hold unconditionally for every good drawing of $K_{5, 2d, 2h+1}$ ($d \ge 2$), and convexity is used solely in Step~3 to obtain $K(p, q; \gamma) \equiv 0$ under natural exterior cuts. Determining whether $K(p, q; \gamma) = 0$ (or a suitable cyclic-cut reduction) can be proved for general good drawings of $K_{5, 2d}$ (which would yield $\crnum(K_{5, m, n}) = H(5, m, n)$) or for straight-line drawings (which would yield $\rcrnum(K_{5, m, n}) = H(5, m, n)$) remains an open problem.
+\end{remark}
+
+%=============================================================================
+\section{Optional Finite-Field Corroboration and AI-Provenance}
+\label{sec:provenance}
+%=============================================================================
+
+\paragraph{Optional finite-field corroboration.}
+Every proof in this manuscript is completely computer-free. As an optional sanity check, the companion repository includes a standalone pure-Python~3 standard-library script \texttt{verifiers/verify\_k3mn\_k4mn\_corroboration.py} (zero third-party packages, zero floating-point arithmetic, zero \texttt{/} divisions, zero \texttt{assert} statements) that runs exact finite-field checks over $\F_{2^{16}}$ on fixed seeded instances (these are finite consistency checks, not exhaustive checks over all drawings or tournaments):
+\begin{itemize}
+  \item \emph{Foundations \& Theorem~\ref{thm:reduction}:} exact cycle-pairing verification of Lemma~\ref{lem:ribbon} and symmetrization $R_D(e, f) + R_D(f, e) = \langle \partial e, \partial f \rangle$, Theorem~\ref{thm:trans-detector} across $3 \le N \le 10$ (one seeded node tuple per $N$), Lemma~\ref{lem:sym-even-detector} for $d = 2, \dots, 6$ (one seeded tournament per $d$), and all four polynomial dimension/deletion identity families of Theorem~\ref{thm:reduction} (all-odd, two-odd, one-odd, and all-even) on domain-restricted grids $0 \le a, b, c \le 8$.
+  \item \emph{Theorem~\ref{thm:k3mn} ($K_{1, m, n}$ and $K_{3, m, n}$):} grid-chain boundary $\partial L(g, q) = \partial T_0(g_{\mathrm{tr}} \beta)$ ($d = 1, 2, 3$), the two asymmetric extreme-coefficient identities $[Z^{h+1}] H$ and $[z^{h+1}] H$ on $K_{3, 6, 3}$, and full Condition~I nullity~$0$ on nine seeded straight-line and zero-mixed-crossing separate-disk drawings across $K_{1,4,3}, K_{3,2,3}, K_{3,4,3}, K_{3,6,3}, K_{3,4,5}$.
+  \item \emph{Theorem~\ref{thm:k4mn} ($K_{4, m, n}$ and all-odd $K_{5, 2a+1, 2b+1}$):} unit-triangular basis rewrite $\tilde{e}_{j, c}$ and distinctness of lowest monomials ($a = 2, \dots, 7$), moving-terminal boundary identity of Proposition~\ref{prop:coupled-orders}(b) through order~$5$ ($a = 2, 3, 4$), omitted-$c \ge 1$ zero boundary, restored $b = 0$ lift, all three stages of diagonal descent ($a = 3, 4$), exact residue formula for $D_1$, and full Condition~I nullity~$0$ on nine seeded straight-line, separate-disk, and four-ray drawings across $K_{5,4,3}, K_{7,4,3}, K_{7,4,5}, K_{9,4,3}$.
+  \item \emph{Theorem~\ref{thm:k5-families} ($K_{5, 2d, 2h+1}$) \& Appendix~\ref{app:k2mn}:} the characteristic-$2$ $\Phi(g)$ identity at $d = 5$ ($20$ seeded trials), five-row zero-basis-change $\delta$-inversion distinctness ($d = 2, \dots, 12$), exact exterior-cut identity $W_{ij}(m) = W_{ii}(m)$ on one seeded cyclic convex order per $d \in \{2, 3, 4, 5\}$, and $900$ dimension checks plus two evaluation-rank checks ($K_{2,3,3}, K_{2,4,3}$) for Appendix~\ref{app:k2mn}.
+\end{itemize}
+
+\paragraph{AI-provenance and review status.}
+This manuscript and its optional corroboration script were developed and audited with substantial AI assistance: specifically, the three-pencil exterior-square Condition~I reduction, face-operator spectral bound, first-order spoke exclusion, strict order inequality, coupled grid identities, pole-free exclusion, and uniform four-column inversion were developed with GPT-based Astra~6.3, independently audited by Claude Fable~5.2, Claude Opus~5.5, and Gemini-based Neon, and strengthened with Neon's three-line $a = 2$ base closure (Corollary~\ref{cor:a2d2}), computer-free $K_{5, 2d, 2h+1}$ ($d \le 5$) and all-$d$ convex proofs (Section~\ref{sec:k5-families}), and the $a = 0$ base proposition (Proposition~\ref{prop:a0}). \textbf{No human mathematician has yet refereed this paper.} Independent human verification is warmly welcomed.
+
+%=============================================================================
+\appendix
+\section{Self-Contained Proof of \texorpdfstring{$\crnum(K_{2, m, n}) = H(2, m, n)$}{cr(K(2,m,n)) = H(2,m,n)}}
+\label{app:k2mn}
+%=============================================================================
+
+To make Theorems~\ref{thm:k3mn}--\ref{thm:k5-families} completely self-contained (covering the boundary cases $K_{2, 3, n}$, $K_{2, 4, n}$, and $K_{2, 5, 2h+1}$ without external unrefereed dependencies), we reproduce the short classical lower-bound proof of $\crnum(K_{2, m, n}) = \rcrnum(K_{2, m, n}) = H(2, m, n)$ for all $m, n \ge 1$ from~\cite{Sch26k2mn} using Lemma~\ref{lem:ribbon} and Theorem~\ref{thm:trans-detector}.
+
+\begin{proposition}\label{prop:k2mn}
+For all integers $m, n \ge 1$, $\crnum(K_{2, m, n}) = \rcrnum(K_{2, m, n}) = H(2, m, n) = Z(m + 2, n + 2) - mn$.
+\end{proposition}
+
+\begin{proof}
+Let $K_{2, m, n}$ have parts $A = \{a_1, a_2\}$, $B$ ($|B| = m$), $C$ ($|C| = n$), and put $M := m + 2$, $N := n + 2$, $B^+ := B \sqcup A$, $C^+ := C \sqcup A$. Identify $E := E(K_{2, m, n})$ with $(B^+ \times C^+) \setminus (A \times A)$. Over any characteristic-$2$ field $\K$ with $|\K| \ge \max(M, N)$, choose distinct row nodes $\{x_p\}_{p \in B^+}$ ($s_a := x_a$ for $a \in A$, $U_b := x_b$ for $b \in B$) and distinct column nodes $\{w_q\}_{q \in C^+}$ ($t_a := w_a$ for $a \in A$), with Lagrange weights $\lambda_p^{(B^+)}, \lambda_q^{(C^+)}$ and $\lambda_{(p,q)} := \lambda_p^{(B^+)} \lambda_q^{(C^+)}$. Set
+\[
+  d_x := \lfloor m/2 \rfloor, \quad d_y := \lfloor (m - 1)/2 \rfloor, \quad
+  d_u := \lfloor n/2 \rfloor, \quad d_v := \lfloor (n - 1)/2 \rfloor,
+\]
+so $d_x + d_y = M - 3$, $d_u + d_v = N - 3$, $(d_x + 1)(d_y + 1) = z(M)$, $(d_u + 1)(d_v + 1) = z(N)$. Let $\Pbox := \operatorname{span}_{\K}\{x^i u^j y^{i'} v^{j'} : i \le d_x,\, j \le d_u,\, i' \le d_y,\, j' \le d_v\}$ ($\dim \Pbox = Z(M, N)$), put $\Delta(u, v) := (u + t_{a_1})(v + t_{a_2})$, and define
+\[
+  S(2, m, n) := \bigl\{ P \in \Pbox : \Delta(u, v) \mid P(x, u, s_{a_1}, v) \text{ and } \Delta(u, v) \mid P(s_{a_2}, u, y, v) \bigr\}.
+\]
+Choosing $X_0 \subseteq B^+$ ($|X_0| = d_x + 1, a_2 \in X_0$) and $Y_0 \subseteq B^+$ ($|Y_0| = d_y + 1, a_1 \in Y_0$) splits $\Pbox \cong \bigoplus_{X_0 \times Y_0} \Pbox_{d_u, d_v}$. Divisibility by $\Delta(u, v)$ imposes codimension $(d_u + 1)(d_v + 1) - d_u d_v = n$ on each of the $(d_x + 1) + (d_y + 1) - 1 = m$ fibers in $(\{a_2\} \times Y_0) \cup (X_0 \times \{a_1\})$, yielding $\dim_{\K} S(2, m, n) = Z(M, N) - mn = H(2, m, n)$.
+
+Let $D$ be a good drawing of $K_{2, m, n}$ with ordered crossing set $T_D \subset E \times E$ ($|T_D| = 2\crnum(D)$), and define $\ev_D : S(2, m, n) \to \K^{T_D}$ by $\ev_D(P)_{(e, f)} := P(x_e, w_e, x_f, w_f)$. For any $P, P' \in S(2, m, n)$, the kernel $\Phi_{P, P'}(e, f) := \lambda_e \lambda_f (x_e + x_f)(w_e + w_f) P(e, f) P'(f, e)$ has separate $(x, y)$-degrees $\le M - 2$ and $(u, v)$-degrees $\le N - 2$, so every full row and column sum vanishes by~\eqref{eq:lagrange}. At $a \in A$, summing row~$a$ and column~$a$ cancels $(a, a)$ in characteristic~$2$, while $\Delta(u, v)$ kills both off-diagonal phantom cells $(a_1, a_2), (a_2, a_1)$ and all mixed adjacent pairs $((a, c), (b, a)), ((b, a), (a, c))$. Thus $\Phi_{P, P'}|_{E \times E} \in \Cyc \otimes \Cyc$, and Lemma~\ref{lem:ribbon}(a) gives $\sum_{(e, f) \in T_D} \lambda_e \lambda_f (x_e + x_f)(w_e + w_f) P(e, f) P'(f, e) = 0$. Since this hyperbolic form on $\K^{T_D}$ is non-degenerate, $\dim_{\K} \ev_D(S(2, m, n)) \le \frac{1}{2} |T_D| = \crnum(D)$.
+
+Finally, suppose $P \in S(2, m, n) \cap \ker \ev_D$ is nonzero of minimal $x$-degree. Fix any ordinary row $j \in B$, partition $B^+ \setminus \{j\} = J_1 \sqcup J_2$ with $|J_1| = d_y + 1, a_1 \in J_1$ and $|J_2| = d_x + 1, a_2 \in J_2$, and set $\ell_1(x) := \prod_{r \in J_1}(x + x_r)$, $\ell_2(y) := \prod_{r \in J_2}(y + x_r)$. For any $Q \in \Pbox_{d_u, d_v}$, $G(e, f) := \lambda_e \lambda_f (w_e + w_f) P(e, f) \ell_1(x_e) \ell_2(x_f) Q(w_f, w_e)$ lies in $\Cyc \otimes \Cyc$ (with off-diagonal phantoms and mixed adjacent pairs killed by $\ell_1(s_{a_1}) = \ell_2(s_{a_2}) = 0$ and $\Delta$). Applying Lemma~\ref{lem:ribbon}(a) leaves only row $j$: $(\lambda_j^{(B^+)})^2 \ell_1(U_j) \ell_2(U_j) \Bform_{N, L_j}(P(U_j, \cdot, U_j, \cdot), Q) = 0$. Theorem~\ref{thm:trans-detector} forces $P(U_j, u, U_j, v) = 0$ for all $m > d_x + d_y$ ordinary rows $j \in B$, so $P(x, u, x, v) \equiv 0$. For $m \le 2$, $d_y = 0$ gives $P \equiv 0$; for $m \ge 3$, $P_1 := P / (x + y)$ still lies in $S(2, m, n) \cap \ker \ev_D$ with smaller $x$-degree, contradiction. Thus $\crnum(D) \ge \dim S(2, m, n) = H(2, m, n)$; matching~\cite{Har71,GHLPRY17} gives equality.
+\end{proof}
+
+\medskip
+{\small
+\begin{thebibliography}{12}
+\setlength{\itemsep}{3pt}
+
+\bibitem{Asa86}
+K.~Asano, \emph{The crossing number of $K_{1,3,n}$ and $K_{2,3,n}$}, J.~Graph Theory \textbf{10} (1986), no.~1, 1--8.
+
+\bibitem{GHLPRY17}
+E.~Gethner, L.~Hogben, B.~Lidick\'{y}, F.~Pfender, A.~Ruiz, and M.~Young, \emph{On crossing numbers of complete tripartite and balanced complete multipartite graphs}, J.~Graph Theory \textbf{84} (2017), no.~4, 552--565.
+
+\bibitem{Har71}
+H.~Harborth, \emph{\"{U}ber die Kreuzungszahl vollst\"{a}ndiger, $n$-geteilter Graphen}, Math.\ Nachr.\ \textbf{48} (1971), 179--188.
+
+\bibitem{Ho04}
+P.~T.~Ho, \emph{The crossing number of $K_{1,5,n}$, $K_{2,4,n}$ and $K_{3,3,n}$}, Int.\ J.\ Pure Appl.\ Math.\ \textbf{17} (2004), 491--515.
+
+\bibitem{Ho13}
+P.~T.~Ho, \emph{The crossing number of $K_{2,4,n}$}, Ars Combinatoria \textbf{109} (2013), 527--537.
+
+\bibitem{HZ08}
+Y.~Huang and T.~Zhao, \emph{The crossing number of $K_{1,4,n}$}, Discrete Math.\ \textbf{308} (2008), no.~9, 1634--1638.
+
+\bibitem{Ouy25}
+Z.~Ouyang, \emph{The crossing numbers of $K_{3,3,n}$ and $K_{3,3} \mathbin{\square} T$}, Bull.\ Malays.\ Math.\ Sci.\ Soc.\ \textbf{48} (2025), Article~84.
+
+\bibitem{SS26}
+M.~Schaefer and D.~\v{S}tefankovi\v{c}, \emph{Crossing Numbers of Complete Graphs: the independent odd crossing number}, preprint, \texttt{arXiv:2611.21516v1}, November~2026.
+
+\bibitem{Sch26k2mn}
+T.~Schulze, \emph{Harborth's Conjecture for $K_{2,m,n}$ via Characteristic-$2$ Polynomial Isotropy}, AI-assisted research preprint, \url{https://github.com/schulzee/harborth-k2mn}, \texttt{DOI: 10.5281/zenodo.24972789}, December~2026.
+
+\bibitem{Tut70}
+W.~T.~Tutte, \emph{Toward a theory of crossing numbers}, J.~Combin.\ Theory \textbf{8} (1970), 45--53.
+
+\end{thebibliography}
+}
+
+\end{document}

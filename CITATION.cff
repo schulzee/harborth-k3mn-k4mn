@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "Harborth's Conjecture for K_{3,m,n}, K_{4,m,n}, All-Odd K_{5,2a+1,2b+1}, and Five-Row Infinite Families via Characteristic-2 Exterior Squares"
+message: "If you use this preprint or optional corroboration script, please cite this repository."
+type: software
+authors:
+  - family-names: Schulze
+    given-names: Thomas
+version: "1.0.0"
+date-released: "2026-12-13"
+license: MIT
+keywords:
+  - crossing number
+  - rectilinear crossing number
+  - Harborth conjecture
+  - complete tripartite graphs
+  - characteristic-2 exterior squares
+  - three-pencil projective model
+  - tournament detector
