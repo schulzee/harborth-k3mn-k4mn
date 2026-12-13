@@ -1,6 +1,6 @@
 # Harborth's Conjecture for $K_{3,m,n}$, $K_{4,m,n}$, All-Odd $K_{5,2a+1,2b+1}$, and Five-Row Infinite Families via Characteristic-2 Exterior Squares
 
-**Author:** Thomas Schulze · **Release:** `v1.0.1` (`2026-12-13`, Zenodo archival metadata)  
+**Author:** Thomas Schulze · **Release:** `v1.0.1` (`2026-12-13`) · **Zenodo DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25142837.svg)](https://doi.org/10.5281/zenodo.25142837)  
 [Read the Paper (PDF, 33 pp.)](paper/paper_k3mn_k4mn.pdf) · [LaTeX Source](paper/paper_k3mn_k4mn.tex) · [Research Program Hub](https://github.com/schulzee/harborth-research)
 
 > [!NOTE]
