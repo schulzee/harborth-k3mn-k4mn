@@ -1,0 +1,22 @@
+{
+  "title": "Harborth's Conjecture for K_{3,m,n}, K_{4,m,n}, All-Odd K_{5,2a+1,2b+1}, and Five-Row Infinite Families via Characteristic-2 Exterior Squares",
+  "description": "Self-contained, computer-free 33-page algebraic preprint proving Harborth's crossing-number conjecture for all K_{3,m,n} and K_{4,m,n} (m, n >= 1), all-odd K_{5,2a+1,2b+1} (a, b >= 0), K_{5,2d,2h+1} (1 <= d <= 5, h >= 1), and all-d convex K_{5,2d,2h+1} via characteristic-2 exterior squares and the Condition I reduction, with an optional pure-Python standard-library finite-field corroboration script. AI-assisted mathematical preprint; not yet refereed by a human mathematician.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Schulze, Thomas"
+    }
+  ],
+  "keywords": [
+    "crossing number",
+    "rectilinear crossing number",
+    "Harborth conjecture",
+    "complete tripartite graphs",
+    "characteristic-2 exterior squares",
+    "three-pencil projective model",
+    "tournament detector"
+  ],
+  "license": "MIT",
+  "access_right": "open"
+}
