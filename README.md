@@ -1,7 +1,7 @@
 # Harborth's Conjecture for $K_{3,m,n}$, $K_{4,m,n}$, All-Odd $K_{5,2a+1,2b+1}$, and Five-Row Infinite Families via Characteristic-2 Exterior Squares
 
 **Author:** Thomas Schulze · **Release:** `v1.0.0` (`2026-12-13`)  
-[Read the Paper (PDF, 32 pp.)](paper/paper_k3mn_k4mn.pdf) · [LaTeX Source](paper/paper_k3mn_k4mn.tex) · [Research Program Hub](https://github.com/schulzee/harborth-research)
+[Read the Paper (PDF, 33 pp.)](paper/paper_k3mn_k4mn.pdf) · [LaTeX Source](paper/paper_k3mn_k4mn.tex) · [Research Program Hub](https://github.com/schulzee/harborth-research)
 
 > [!NOTE]
 > **Self-contained, computer-free lower-bound proofs (zero unrefereed external dependencies, zero computer certificates):** All four main theorems below are proved directly inside [`paper/paper_k3mn_k4mn.tex`](paper/paper_k3mn_k4mn.tex) (Sections 2–7 and Appendix A), combined with the published straight-line upper bound of Harborth (1971) and Gethner et al. (2017) and the standard fact that every crossing-minimal drawing is good.
@@ -34,7 +34,7 @@ $$\mathrm{cr}(K_{4,m,n}) = \overline{\mathrm{cr}}(K_{4,m,n}) = H(4,m,n), \qquad 
 
 The characteristic-2 crossing-parity pairing and Lagrange-weight polynomial method used here build directly on the polynomial method for complete and complete bipartite crossing numbers originated by **OpenAI (2026)**, on the edge-chain formulation and local-detector architecture developed by **Schaefer and Štefankovič (`arXiv:2611.21516v1`, November 2026)**, and on **Tutte (1970)**. Because all proofs here operate on good drawings (where adjacent edges never cross), every local tournament is transitive, and every foundational lemma—including the ribbon-perturbation pairing (Lemma 2.1), the universal transitive local detector (Theorem 2.2), the characteristic-2 variable-coefficient symmetric even-tournament detector (Lemma 2.3), and the $K_{2,m,n}$ boundary family (Appendix A)—is proved in full inside the manuscript.
 
-### Proof Architecture (32 Pages, Computer-Free)
+### Proof Architecture (33 Pages, Computer-Free)
 
 1. **Self-Contained Foundations (Section 2):** Ribbon-perturbation pairing $R_D$ with cycle-tensor orthogonality and exact symmetrization $R_D(c_1, c_2) + R_D(c_2, c_1) = \langle \partial c_1, \partial c_2 \rangle$ (Lemma 2.1); universal transitive local detector over every field (Theorem 2.2); characteristic-2 derivations $\mathcal{D}_{2i}, \mathcal{D}_{2k+1}$ and variable-coefficient interior/full-square symmetric even-tournament detectors (Lemma 2.3).
 2. **Condition I Reduction (Section 3):** Three-pencil projective coordinates, complementary spaces $P + Q = (N-3; l-1, m-1, n-1)$, local star rank/kernel lemmas for even and odd degrees, mixed-parity crossing bounds, all-even vertex-deletion averaging, and the all-odd face-operator spectral bound $N_f = M + S_f F$ ($d' \le h$, yielding $w(D) \ge H - 2k$).
@@ -48,7 +48,7 @@ The characteristic-2 crossing-parity pairing and Lagrange-weight polynomial meth
 
 ## 2. Repository Layout
 
-- [`paper/paper_k3mn_k4mn.pdf`](paper/paper_k3mn_k4mn.pdf) & [`paper/paper_k3mn_k4mn.tex`](paper/paper_k3mn_k4mn.tex) — Self-contained 32-page paper (standard journal typography, TikZ dependency roadmap, zero TeX warnings).
+- [`paper/paper_k3mn_k4mn.pdf`](paper/paper_k3mn_k4mn.pdf) & [`paper/paper_k3mn_k4mn.tex`](paper/paper_k3mn_k4mn.tex) — Self-contained 33-page paper (standard journal typography, Table of Contents, Notation Quick-Reference Table, TikZ dependency roadmap, zero TeX warnings).
 - [`verifiers/verify_k3mn_k4mn_corroboration.py`](verifiers/verify_k3mn_k4mn_corroboration.py) — Optional ~11-second pure-Python 3.10+ standard-library corroboration suite (zero third-party packages, zero floats, zero `/` divisions, zero `assert` statements; includes AST self-compliance check) running exact finite-field sanity checks over $\mathbb{F}_{2^{16}}$ on fixed seeded instances (not exhaustive over all drawings or tournaments): Foundations (Lemma 2.1, Theorem 2.2 on one seeded node tuple per $3 \le N \le 10$, Lemma 2.3 on one seeded tournament per $d = 2 \dots 6$), all four Theorem 1.1 polynomial dimension/deletion identity families on domain-restricted grids $0 \le a, b, c \le 8$, Theorem 1.2 grid-chain boundary, asymmetric $[Z^{h+1}]H, [z^{h+1}]H$ identities on $K_{3,6,3}$, and 9 seeded Condition I full-rank checks ($K_{1,4,3}$ through $K_{3,4,5}$), Theorem 1.3 basis rewrite, moving-terminal boundary, 3-stage diagonal descent, residue identity, and 9 seeded Condition I full-rank checks ($K_{5,4,3}$ through $K_{9,4,3}$), and Theorem 1.4 / Appendix A checks ($d = 5$ $\Phi(g)$ identity across 20 trials, five-row $\delta$-inversion $d = 2 \dots 12$, convex $W_{ij} = W_{ii}$ on one seeded cyclic order per $d = 2 \dots 5$, and 900 dimension checks plus 2 evaluation-rank checks for $K_{2,m,n}$).
 - `SHA256SUMS` — Exact SHA-256 manifest covering all other release files.
 - [`LICENSE`](LICENSE), [`CITATION.cff`](CITATION.cff), `.gitignore` — Dual code/manuscript licensing (MIT for code, scripts, and metadata; CC BY 4.0 for `paper/`).

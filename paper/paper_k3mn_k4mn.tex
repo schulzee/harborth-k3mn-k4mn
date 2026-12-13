@@ -40,7 +40,7 @@
 \newcommand{\Aform}{\mathcal{A}}
 \newcommand{\Cyc}{\mathcal{Z}_1}
 
-\title{Harborth's Conjecture for $K_{3,m,n}$, $K_{4,m,n}$, All-Odd $K_{5,2a+1,2b+1}$,\\ and Five-Row Infinite Families via Characteristic-$2$ Exterior Squares}
+\title{Harborth's Conjecture for $K_{3,m,n}$, $K_{4,m,n}$,\\ All-Odd $K_{5,2a+1,2b+1}$, and Five-Row Infinite Families\\ via Characteristic-$2$ Exterior Squares}
 \author{Thomas Schulze\thanks{AI-assisted mathematical preprint; not yet refereed by a human mathematician; see Section~\ref{sec:provenance}.}}
 \date{December 2026}
 
@@ -60,6 +60,11 @@ Every lower bound in this paper is proved directly from scratch inside Sections~
 General $K_{5,2d,2h+1}$ for $d \ge 6$, general even--even $K_{5,2b,2c}$, and Harborth's conjecture for $l \ge 5$ remain open.
 All arguments here assume good drawings and therefore address the ordinary and rectilinear crossing numbers $\crnum$ and $\rcrnum$, not the independent odd crossing number $\iocr$.
 \end{abstract}
+
+\newpage
+\setcounter{tocdepth}{2}
+{\small\tableofcontents}
+\medskip
 
 %=============================================================================
 \section{Introduction, Main Results, and Scope}
@@ -151,27 +156,31 @@ Figure~\ref{fig:roadmap} summarizes the logical structure of the paper.
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}[
-  node distance=7mm and 9mm,
-  box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, inner sep=4pt, minimum height=8mm},
-  thm/.style={draw, thick, rounded corners=2pt, fill=blue!6, align=center, font=\footnotesize\bfseries, inner sep=4pt, minimum height=8mm},
+  box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, inner sep=4.5pt, minimum height=9mm},
+  thm/.style={draw, thick, rounded corners=2pt, fill=blue!6, align=center, font=\footnotesize\bfseries, inner sep=4.5pt, minimum height=9mm},
   arr/.style={-{Latex[length=2mm]}, semithick}
 ]
-  \node[box] (sec2) {Sec.\ 2: Foundations\\(Lem.\ \ref{lem:ribbon}, Thm.\ \ref{thm:trans-detector}, Lem.\ \ref{lem:sym-even-detector})};
-  \node[thm, right=14mm of sec2] (sec3) {Sec.\ 3: Thm.\ \ref{thm:reduction}\\Condition~I Reduction\\(3-Pencil + Face Spectrum)};
-  \node[thm, below left=10mm and -12mm of sec2] (sec4) {Sec.\ 4: Thm.\ \ref{thm:k3mn}\\All $K_{1,m,n}$ ($a=0$)\\\& All $K_{3,m,n}$ ($a=1$)};
-  \node[box, below right=10mm and -8mm of sec2] (sec5) {Sec.\ 5: General Odd-Center\\$m>n$, Coupled Grid Eqs.,\\Pole-Free Exclusion ($L \ge 1$)};
-  \node[thm, below=9mm of sec5, xshift=-24mm] (sec6) {Sec.\ 6: Thm.\ \ref{thm:k4mn}\\All $K_{4,m,n}$ ($d=2$)\\\& All-Odd $K_{5,2a+1,2b+1}$};
-  \node[thm, below=9mm of sec5, xshift=26mm] (sec7) {Sec.\ 7: Thm.\ \ref{thm:k5-families}\\$K_{5,2d,2h+1}$ ($d \le 5$)\\\& Convex All-$d$};
+  \node[box] (sec2) at (-3.1, 3.8) {Sec.\ 2: Foundations\\(Lem.\ \ref{lem:ribbon}, Thm.\ \ref{thm:trans-detector}, Lem.\ \ref{lem:sym-even-detector})};
+  \node[thm] (sec3) at (3.2, 3.8) {Sec.\ 3: Thm.\ \ref{thm:reduction}\\Condition~I Reduction\\(3-Pencil + Face Spectrum)};
+  \node[thm] (sec4) at (-4.1, 1.8) {Sec.\ 4: Thm.\ \ref{thm:k3mn}\\All $K_{1,m,n}$ ($a=0$)\\\& All $K_{3,m,n}$ ($a=1$)};
+  \node[box] (sec5) at (0.4, 1.8) {Sec.\ 5: General Odd-Center\\$m>n$, Coupled Grid Eqs.,\\Pole-Free Exclusion ($L \ge 1$)};
+  \node[thm] (sec6) at (-2.0, -0.3) {Sec.\ 6: Thm.\ \ref{thm:k4mn}\\All $K_{4,m,n}$ ($d=2$)\\\& All-Odd $K_{5,2a+1,2b+1}$};
+  \node[thm] (sec7) at (3.4, -0.3) {Sec.\ 7: Thm.\ \ref{thm:k5-families}\\$K_{5,2d,2h+1}$ ($d \le 5$)\\\& Convex All-$d$};
 
+  % Direct dependencies
   \draw[arr] (sec2) -- (sec3);
-  \draw[arr] (sec2) -- (sec4);
-  \draw[arr] (sec2) -- (sec5);
-  \draw[arr] (sec3) -- (sec4);
-  \draw[arr] (sec3) |- (sec6);
-  \draw[arr] (sec3) |- (sec7);
-  \draw[arr] (sec5) -- (sec6);
-  \draw[arr] (sec5) -- (sec7);
-  \draw[arr] (sec4) -- (sec6);
+  \draw[arr] (sec2.south west) -- (sec4.north);
+  \draw[arr] (sec2.south east) -- (sec5.north west);
+  \draw[arr] (sec3.south west) -- ([xshift=-4mm]sec4.north east);
+  \draw[arr] (sec4.south) -- ([xshift=-8mm]sec6.north);
+  \draw[arr] (sec5.south) -- ([xshift=3mm]sec6.north);
+  \draw[arr] (sec5.south east) -- (sec7.north west);
+
+  % Clean right-channel distribution from Sec. 3 to Sec. 6 and Sec. 7
+  \coordinate (j3) at (4.5, 0.85);
+  \draw[semithick] (sec3.south -| j3) -- (j3);
+  \draw[arr] (j3) -| ([xshift=9mm]sec7.north);
+  \draw[arr, preaction={draw=white, line width=3pt}] (j3) -- (1.8, 0.85) -- ([xshift=14mm]sec6.north);
 \end{tikzpicture}
 \caption{Logical dependency diagram of the self-contained proofs (Appendix~\ref{app:k2mn} supplies the $m, n = 2$ boundary cases $K_{2,m,n}$ directly from Section~\ref{sec:foundations}).}
 \label{fig:roadmap}
@@ -186,7 +195,28 @@ Throughout the paper, unless stated otherwise, $\K$ denotes a field of character
 \begin{equation}\label{eq:lagrange}
   \sum_{q \in W} \lambda_q^{(W)} f(w_q) = 0 \qquad (\forall f \in \K[x],\ \deg f \le |W| - 2),
 \end{equation}
-and $\sum_{q \in W} \lambda_q^{(W)} w_q^{|W|-1} = 1$, $\sum_{q \in W} \lambda_q^{(W)} w_q^{|W|} = \sum_{q \in W} w_q$. For integers $e_1, e_2 \ge 0$, denote $\Pbox_{e_1, e_2} := \operatorname{span}_{\K}\{u^j v^{j'} : 0 \le j \le e_1,\, 0 \le j' \le e_2\}$, with the convention $\Pbox_{e_1, e_2} = \{0\}$ if $e_1 < 0$ or $e_2 < 0$.
+and $\sum_{q \in W} \lambda_q^{(W)} w_q^{|W|-1} = 1$, $\sum_{q \in W} \lambda_q^{(W)} w_q^{|W|} = \sum_{q \in W} w_q$. For integers $e_1, e_2 \ge 0$, denote $\Pbox_{e_1, e_2} := \operatorname{span}_{\K}\{u^j v^{j'} : 0 \le j \le e_1,\, 0 \le j' \le e_2\}$, with the convention $\Pbox_{e_1, e_2} = \{0\}$ if $e_1 < 0$ or $e_2 < 0$. Table~\ref{tab:notation} collects the recurring symbols used throughout Sections~\ref{sec:foundations}--\ref{sec:k5-families}.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$z(k),\; H(l,m,n)$ & $\lfloor k/2 \rfloor \lfloor (k-1)/2 \rfloor$ and Harborth's six-term bound~\eqref{eq:harborth} \\
+$\lambda_q^{(W)},\; B_t,\; C_s$ & Lagrange weights $\prod_{r \in W \setminus \{q\}}(w_q - w_r)^{-1}$ on $W$, $T$, and $S$ \\
+$\Pbox_{e_1,e_2},\; \Sym(\Pbox_{e,e})$ & Bivariate polynomial box (separate degrees $\le e_1, e_2$) and symmetric slice \\
+$R_D(e,f),\; \Cyc(G;\K)$ & Characteristic-$2$ ribbon-perturbation pairing (Lemma~\ref{lem:ribbon}) and $1$-cycles \\
+$\Bform_{N,L},\; \Aform,\; \Phi$ & Local tournament bilinear form (Theorem~\ref{thm:trans-detector}) and even-detector $\Phi$ (Lemma~\ref{lem:sym-even-detector}) \\
+$P_{a,b,c},\; (d;a,b,c)$ & Three-pencil polynomial space for Condition~I and projective degree tuple \\
+$S,\; T,\; \{z_i\}_{i=1}^{2h+1}$ & Horizontal ($|S|=2a+1$), vertical ($|T|=2d$), and radial ($2h+1$) node sets \\
+$\epsilon,\; \delta := \epsilon^{-1}$ & Radial spoke degeneration parameter (Sec.~\ref{sec:k3mn}--\ref{sec:k4mn}) and inversion parameter (Sec.~\ref{sec:k5-families}) \\
+\bottomrule
+\end{tabular}
+\caption{Summary of recurring notation.}
+\label{tab:notation}
+\end{table}
 
 \begin{lemma}[Simple-drawing ribbon-perturbation pairing]\label{lem:ribbon}
 Let $D$ be a good drawing of a finite simple graph $G = (V, E)$ in $\mathbb{R}^2$. Around each vertex $v \in V$, choose a local ray segment $\rho_v$ from $v$ lying in one angular gap between incident edges, and let $\prec_v$ be the clockwise linear order on the neighborhood $N_G(v)$ starting from $\rho_v$. Define $R_D : E \times E \to \F_2$ by
