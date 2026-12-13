@@ -54,10 +54,10 @@ More precisely, letting $z(k) := \lfloor k/2 \rfloor \lfloor (k-1)/2 \rfloor$ an
   \item[\textup{(1)}] \emph{Condition~I reduction for all $K_{l,m,n}$:} using complementary exterior squares on a three-pencil projective model in characteristic~$2$ together with a face-operator spectral bound (eliminating any circuit-count hypothesis for all-odd graphs), Harborth's lower bound $\crnum(D) \ge H(l,m,n)$ for every good drawing $D$ reduces across all parity classes to a single injectivity statement (Condition~I) on $K_{2a+1,2b+1,2c}$.
   \item[\textup{(2)}] \emph{All $K_{1,m,n}$ and $K_{3,m,n}$:} $\crnum(K_{3,m,n}) = \rcrnum(K_{3,m,n}) = H(3,m,n)$ for all $m, n \ge 1$ (and symmetrically $\crnum(K_{1,m,n}) = \rcrnum(K_{1,m,n}) = H(1,m,n)$), via a first-order radial spoke expansion that succeeds even on drawings with zero mixed crossings.
   \item[\textup{(3)}] \emph{All $K_{4,m,n}$ and all-odd $K_{5,2a+1,2b+1}$:} $\crnum(K_{4,m,n}) = \rcrnum(K_{4,m,n}) = H(4,m,n)$ for all $m, n \ge 1$, and $\crnum(K_{5,2a+1,2b+1}) = \rcrnum(K_{5,2a+1,2b+1}) = H(5,2a+1,2b+1)$ for all $a, b \ge 0$, via a strict spoke-vs.-grid order inequality, exclusion of the pole-free leading grid case, and a uniform four-column inversion.
-  \item[\textup{(4)}] \emph{Five-row infinite families:} $\crnum(K_{5,2d,2h+1}) = \rcrnum(K_{5,2d,2h+1}) = H(5,2d,2h+1)$ for every $d \in \{1,2,3,4,5\}$ and every $h \ge 1$, and $\crnum(D) \ge H(5,2d,2h+1)$ for every $d, h \ge 1$ and every good drawing $D$ whose induced $K_{5,2d}$ subdrawing is convex, via variable-coefficient characteristic-$2$ symmetric even-tournament detectors and zero-basis-change five-row inversion.
+  \item[\textup{(4)}] \emph{Five-row infinite families and balanced $K_{6,6,6}$:} $\crnum(K_{5,2d,2h+1}) = \rcrnum(K_{5,2d,2h+1}) = H(5,2d,2h+1)$ for every $d \in \{1,2,3,4,5\}$ and every $h \ge 1$ (with immediate corollaries $\crnum(K_{5,2b,2c}) = H(5,2b,2c)$ for $1 \le b, c \le 5$ and $\crnum(K_{6,6,6}) = \rcrnum(K_{6,6,6}) = 432$), and $\crnum(D) \ge H(5,2d,2h+1)$ for every $d, h \ge 1$ and every good drawing $D$ whose induced $K_{5,2d}$ subdrawing is convex, via variable-coefficient characteristic-$2$ symmetric even-tournament detectors and zero-basis-change five-row inversion.
 \end{enumerate}
 Every lower bound in this paper is proved directly from scratch inside Sections~\ref{sec:foundations}--\ref{sec:k5-families} and Appendix~\ref{app:k2mn} with no computer certificates and no unrefereed external dependencies (combined with the published straight-line upper bound of Harborth~\cite{Har71} and Gethner et al.~\cite{GHLPRY17}).
-General $K_{5,2d,2h+1}$ for $d \ge 6$, general even--even $K_{5,2b,2c}$, and Harborth's conjecture for $l \ge 5$ remain open.
+General $K_{5,2d,2h+1}$ for $d \ge 6$, general even--even $K_{5,2b,2c}$ for $\max(b,c) \ge 6$, and Harborth's conjecture for $l \ge 5$ remain open.
 All arguments here assume good drawings and therefore address the ordinary and rectilinear crossing numbers $\crnum$ and $\rcrnum$, not the independent odd crossing number $\iocr$.
 \end{abstract}
 
@@ -140,10 +140,21 @@ Let $h \ge 1$ be any positive integer.
 \end{enumerate}
 \end{theorem}
 
+\begin{corollary}[Even--even $K_{5,2b,2c}$ for $b,c \le 5$ and balanced $K_{6,6,6}$]\label{cor:k666}
+For all integers $b, c \in \{1, 2, 3, 4, 5\}$,
+\[
+  \crnum(K_{5,2b,2c}) = \rcrnum(K_{5,2b,2c}) = H(5, 2b, 2c).
+\]
+In particular, $\crnum(K_{5,6,6}) = \rcrnum(K_{5,6,6}) = 336$, and hence
+\[
+  \crnum(K_{6,6,6}) = \rcrnum(K_{6,6,6}) = H(6, 6, 6) = 432.
+\]
+\end{corollary}
+
 \begin{remark}[Explicit scope, open frontier, and $\crnum$ vs.\ $\iocr$]\label{rem:scope}
 We emphasize two strict boundaries of our results:
 \begin{enumerate}
-  \item \emph{Open problems:} General $K_{5,2d,2h+1}$ for $d \ge 6$, general even--even $K_{5,2b,2c}$, and Harborth's conjecture for $l \ge 5$ remain \textbf{open}. We make no claim to settle all of $K_{5,m,n}$ or general $K_{l,m,n}$.
+  \item \emph{Open problems:} General $K_{5,2d,2h+1}$ for $d \ge 6$, general even--even $K_{5,2b,2c}$ with $\max(b, c) \ge 6$, and Harborth's conjecture for $l \ge 5$ remain \textbf{open}. We make no claim to settle all of $K_{5,m,n}$ or general $K_{l,m,n}$.
   \item \emph{Ordinary $\crnum$ vs.\ $\iocr$:} Unlike~\cite{Sch26k2mn} (which proves $\iocr = \crnum$ for $K_{2,m,n}$ conditionally on~\cite{SS26}), the three-pencil exterior-square reduction in Section~\ref{sec:reduction} uses \emph{good drawings} essentially: adjacent edges never cross (identifying the local pairing $R_D$ with a linear cut of the vertex rotation) and disjoint edges cross at most once (giving one coordinate per unordered crossing). Thus Theorems~\ref{thm:reduction}--\ref{thm:k5-families} prove Harborth's lower bound for $\crnum$ (and hence $\rcrnum$ via~\cite{Har71,GHLPRY17}), not for $\iocr$.
 \end{enumerate}
 \end{remark}
@@ -509,7 +520,7 @@ To see that $y_e = M x_e$ for a single $h \times h$ matrix $M$, we verify two cl
     \sum_{i=1}^{2p} \mu_i y_i x_i^t
     = \sum_{j < i} \mu_j \mu_i x_j x_i^t (Q_{ij} + Q_{ji}) + \sum_{i=1}^{2p} \mu_i^2 x_i x_i^t Q_{ii}.
   \end{equation}
-  Put $A := \sum_{j < i} \mu_j \mu_i x_j x_i^t Q_{ij}$. Because $Y(Q) = 0$, contracting $A$ against any alternating tensor $u \wedge w$ ($u, w \in \K^h$) yields $\sum_{j < i} \mu_j \mu_i (u^t x_j w^t x_i + w^t x_j u^t x_i) Q_{ij} = \kappa_v^2 B_v(u \wedge w, Q_v) = 0$, so $A$ is symmetric ($A = A^t$). On the other hand, $0 = (\sum_j \mu_j x_j x_j^t) Q^t (\sum_i \mu_i x_i x_i^t) = \sum_{j, i} \mu_j \mu_i x_j x_i^t Q_{ji}$ splits into $j < i$, $j = i$, and $j > i$ (which equals $A^t$). Therefore~\eqref{eq:gluing-sum} equals $A + A^t = 0$ in characteristic~$2$.
+  Put $A := \sum_{j < i} \mu_j \mu_i x_j x_i^t Q_{ij}$. Because $Y(Q) = 0$, contracting $A$ against any alternating tensor $u \wedge w$ ($u, w \in \K^h$) yields $\sum_{j < i} \mu_j \mu_i (u^t x_j w^t x_i + w^t x_j u^t x_i) Q_{ij} = \kappa_v^2 B_v(u \wedge w, Q_v) = 0$, so $A$ is symmetric ($A = A^t$). On the other hand, $0 = (\sum_j \mu_j x_j x_j^t) Q (\sum_i \mu_i x_i x_i^t) = \sum_{j, i} \mu_j \mu_i x_j x_i^t Q_{ji}$ splits into $j < i$, $j = i$, and $j > i$ (which equals $A^t$). Therefore~\eqref{eq:gluing-sum} equals $A + A^t = 0$ in characteristic~$2$.
 
   \item \emph{Global interpolation:} We show that the space of scalar edge assignments belonging to $\mathcal{C}_v$ at every vertex $v$ has dimension at most $h$ (hence equals the row space of $(x_e)_{e \in E}$, since edge evaluation on $V$ is injective). Expose $a$ vertices $A_0 \subset A$, then $b$ vertices $B_0 \subset B$, then $c$ vertices $C_0 \subset C$. Each vertex in $A_0$ has $p_A = b + c + 1$ free values; each in $B_0$ already has $a$ edges to $A_0$ prescribed and takes $p_B - a = c + 1$ values; each in $C_0$ already has $a + b$ edges prescribed and takes $p_C - (a + b) = 1$ value. The sum is $a(b + c + 1) + b(c + 1) + c = h - 1$. Expose one further vertex $a^* \in A \setminus A_0$: it has $b + c = p_A - 1$ edges prescribed and takes at most $1$ value (total $h$). Every remaining vertex in $B \setminus B_0$ now has $(a + 1) + c = p_B$ edges prescribed, uniquely determining its entire star by univariate interpolation in $\mathcal{C}_v$; then every vertex in $C \setminus C_0$ has $(a + 1) + (2b + 1) \ge p_C$ edges prescribed, uniquely determining its star; finally every remaining vertex in $A$ has $(2b + 1) + (2c + 1) \ge p_A$ edges prescribed. Applying this coordinatewise to $y_e$ produces $M$ with $M x_e = y_e$, proving~(a).
 \end{enumerate}
@@ -1020,6 +1031,10 @@ By~\eqref{eq:five-mixed-bdry} and Vandermonde on $p + q \in \{0, 1, 2, 3, 4\}$, 
 
 \begin{proof}[Proof of Theorem~\ref{thm:k5-families}]
 For~(a), the case $d = 1$ ($K_{5, 2, 2h+1}$) follows from Appendix~\ref{app:k2mn}; $d = 2, 3$ follow from Theorem~\ref{thm:reduction}(a) and Proposition~\ref{prop:five-row-gap}; $d = 4, 5$ follow from Theorem~\ref{thm:reduction}(a) and Proposition~\ref{prop:d4-d5}; equality follows from~\cite{Har71,GHLPRY17}. For~(b), $d = 1$ follows from Appendix~\ref{app:k2mn} and $d \ge 2$ follows from Theorem~\ref{thm:reduction}(a) and Proposition~\ref{prop:five-row-convex}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:k666}]
+If $\min(b, c) = 1$, then $K_{5, 2b, 2c} \cong K_{2, 5, 2\max(b,c)}$ is covered by Appendix~\ref{app:k2mn}. For $b, c \in \{2, 3, 4, 5\}$, Propositions~\ref{prop:five-row-gap} and~\ref{prop:d4-d5} establish Condition~I on both $K_{5, 2b-1, 2c}$ and $K_{5, 2c-1, 2b}$ (with $h = b - 1 \ge 1$ and $h = c - 1 \ge 1$), so Theorem~\ref{thm:reduction}(b) gives $\crnum(K_{5, 2b, 2c}) \ge H(5, 2b, 2c)$. In particular, $\crnum(K_{5, 6, 6}) \ge H(5, 6, 6) = 336$; since every one-vertex deletion of $K_{6, 6, 6}$ is isomorphic to $K_{5, 6, 6}$, Theorem~\ref{thm:reduction}(d) yields $\crnum(K_{6, 6, 6}) \ge H(6, 6, 6) = 432$. Matching rectilinear upper bounds follow from~\cite{Har71,GHLPRY17}.
 \end{proof}
 
 \begin{remark}[The open frontier at $l = 5$]\label{rem:open-l5}

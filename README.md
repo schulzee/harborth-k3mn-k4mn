@@ -1,11 +1,11 @@
 # Harborth's Conjecture for $K_{3,m,n}$, $K_{4,m,n}$, All-Odd $K_{5,2a+1,2b+1}$, and Five-Row Infinite Families via Characteristic-2 Exterior Squares
 
-**Author:** Thomas Schulze · **Release:** `v1.0.1` (`2026-12-13`) · **Zenodo DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25142837.svg)](https://doi.org/10.5281/zenodo.25142837)  
+**Author:** Thomas Schulze · **Release:** `v1.0.2` (`2026-12-13`) · **Zenodo DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25142837.svg)](https://doi.org/10.5281/zenodo.25142837)  
 [Read the Paper (PDF, 33 pp.)](paper/paper_k3mn_k4mn.pdf) · [LaTeX Source](paper/paper_k3mn_k4mn.tex) · [Research Program Hub](https://github.com/schulzee/harborth-research)
 
 > [!NOTE]
 > **Self-contained, computer-free lower-bound proofs (zero unrefereed external dependencies, zero computer certificates):** All four main theorems below are proved directly inside [`paper/paper_k3mn_k4mn.tex`](paper/paper_k3mn_k4mn.tex) (Sections 2–7 and Appendix A), combined with the published straight-line upper bound of Harborth (1971) and Gethner et al. (2017) and the standard fact that every crossing-minimal drawing is good.
-> **Explicit scope & open frontier:** General $K_{5,2d,2h+1}$ for $d \ge 6$, general even–even $K_{5,2b,2c}$, and Harborth's conjecture for $l \ge 5$ remain **open**. Moreover, all arguments here assume good drawings and therefore prove Harborth's bound for the ordinary and rectilinear crossing numbers $\mathrm{cr}$ and $\overline{\mathrm{cr}}$, not for the independent odd crossing number $\mathrm{iocr}$.
+> **Explicit scope & open frontier:** General $K_{5,2d,2h+1}$ for $d \ge 6$, general even–even $K_{5,2b,2c}$ with $\max(b, c) \ge 6$, and Harborth's conjecture for $l \ge 5$ remain **open**. Moreover, all arguments here assume good drawings and therefore prove Harborth's bound for the ordinary and rectilinear crossing numbers $\mathrm{cr}$ and $\overline{\mathrm{cr}}$, not for the independent odd crossing number $\mathrm{iocr}$.
 > **AI-provenance & review status:** This manuscript and its optional corroboration script were developed and audited with substantial AI assistance (the three-pencil exterior-square Condition I reduction, face-operator spectral bound, first-order spoke exclusion, strict order inequality, coupled grid identities, pole-free exclusion, and uniform four-column inversion were developed with GPT-based Astra 6.3, independently audited by Claude Fable 5.2, Claude Opus 5.5, and Gemini-based Neon, and strengthened with Neon's three-line $a = 2$ base closure, computer-free $K_{5,2d,2h+1}$ ($d \le 5$) and all-$d$ convex proofs, and $a = 0$ base closure). **No human mathematician has yet refereed this paper.** Independent human verification is warmly welcomed.
 
 ---
@@ -29,6 +29,8 @@ $$\mathrm{cr}(K_{4,m,n}) = \overline{\mathrm{cr}}(K_{4,m,n}) = H(4,m,n), \qquad 
 - **Theorem 1.4 (Computer-Free Five-Row Infinite Families, Section 7):** For every integer $h \ge 1$:
   - **(a)** $\mathrm{cr}(K_{5,2d,2h+1}) = \overline{\mathrm{cr}}(K_{5,2d,2h+1}) = H(5, 2d, 2h+1)$ for all $d \in \{1, 2, 3, 4, 5\}$;
   - **(b)** $\mathrm{cr}(D) \ge H(5, 2d, 2h+1)$ for every $d \ge 1$ and every good drawing $D$ of $K_{5,2d,2h+1}$ whose induced $K_{5,2d}$ subdrawing is convex.
+
+- **Corollary 1.5 (Even–Even $K_{5,2b,2c}$ for $b, c \le 5$ and Balanced $K_{6,6,6}$, Section 7):** For all integers $b, c \in \{1, 2, 3, 4, 5\}$, $\mathrm{cr}(K_{5,2b,2c}) = \overline{\mathrm{cr}}(K_{5,2b,2c}) = H(5, 2b, 2c)$ (in particular $\mathrm{cr}(K_{5,6,6}) = 336$), and hence $\mathrm{cr}(K_{6,6,6}) = \overline{\mathrm{cr}}(K_{6,6,6}) = H(6, 6, 6) = 432$.
 
 ### Methodological Attribution
 
