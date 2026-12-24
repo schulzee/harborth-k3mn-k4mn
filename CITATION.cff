@@ -5,9 +5,9 @@ type: software
 authors:
   - family-names: Schulze
     given-names: Thomas
-version: "1.0.2"
+version: "1.0.3"
 doi: "10.5281/zenodo.25142837"
-date-released: "2026-12-13"
+date-released: "2026-12-24"
 license: MIT
 keywords:
   - crossing number
